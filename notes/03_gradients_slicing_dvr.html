@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAS732 Notes – Gradients, Interpolation, Slicing &amp; DVR Intro</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1d2330; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #14213d; letter-spacing: -0.3px; }
+  .sub { color: #5b6475; font-size: 9.5pt; margin-bottom: 10px; }
+  h2 { font-size: 12.5pt; color: #fff; background: #1f4e79; padding: 5px 10px; border-radius: 5px; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .sl { font-size: 8.5pt; font-weight: 500; opacity: .85; }
+  h3 { font-size: 10.8pt; color: #1f4e79; margin: 10px 0 4px; border-bottom: 1.5px solid #d5deea; padding-bottom: 2px; }
+  p { margin: 3px 0 6px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1.5px 0; }
+  b { color: #10203a; }
+  .formula { background: #fff8e6; border: 1.5px solid #e8b931; border-radius: 6px; padding: 7px 11px; margin: 6px 0 8px; font-family: "Cambria Math", "Cambria", "Times New Roman", serif; font-size: 11pt; }
+  .formula .row { margin: 2px 0; }
+  .formula .note { font-family: inherit; font-size: 9pt; color: #6b5a1e; font-style: italic; }
+  .idea { background: #eef5fc; border-left: 4px solid #3b82c4; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam { background: #ecf8ef; border-left: 4px solid #2f9e55; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam::before { content: "✍ EXAM LINE  "; font-weight: 700; color: #217a40; font-size: 8.5pt; letter-spacing: .4px; }
+  .warn { background: #fdf0f0; border-left: 4px solid #d64545; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .ex { background: #f6f4fb; border: 1px dashed #8d7bc4; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
+  .ex::before { content: "Worked example  "; font-weight: 700; color: #5a4699; font-size: 8.5pt; letter-spacing: .3px; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 9px; font-size: 9.6pt; }
+  th { background: #e3eaf3; color: #14213d; text-align: left; padding: 4px 7px; border: 1px solid #c4d0df; }
+  td { padding: 4px 7px; border: 1px solid #d3dbe6; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .m { font-family: "Cambria Math", "Cambria", "Times New Roman", serif; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 8px; font-size: 9.3pt; }
+  .flow span.b { background: #1f4e79; color: #fff; padding: 3px 8px; border-radius: 4px; }
+  .flow span.a { color: #1f4e79; font-weight: 700; }
+  table, .formula, .ex, .exam, .idea, .warn, .qa, ol, .two { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 6px; border-radius: 9px; margin-left: 4px; vertical-align: middle; }
+  .t3 { background: #d64545; color: #fff; } .t2 { background: #e8a33b; color: #fff; } .t1 { background: #9aa5b5; color: #fff; }
+  .stencil { display: inline-grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 22px); gap: 2px; font-size: 8pt; text-align: center; vertical-align: middle; margin-right: 10px; }
+  .stencil div { border: 1px solid #b9c4d3; line-height: 20px; border-radius: 3px; }
+  .stencil .r { background: #f3c4c4; } .stencil .c { background: #fff3c4; }
+  .qa { margin: 5px 0 8px; }
+  .qa .q { font-weight: 700; color: #14213d; }
+  .qa .a { margin-left: 10px; }
+  .foot { font-size: 8pt; color: #8a93a3; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Gradients · Interpolation · Slicing · DVR Intro</h1>
+<div class="sub">DAS732 Data Visualization · Deck <b>DAS732-lecture_2026-11-03_05</b> (22 slides) · Priority: <span class="tag t3">★★★ must</span> <span class="tag t2">★★ good</span> <span class="tag t1">★ glance</span></div>
+
+<div class="idea"><b>Big picture of this lecture.</b> Volume data is only numbers on a grid. To visualize it well we need <b>derivatives</b> (for edges, shading, transfer functions) and <b>smooth interpolation</b> (values between grid points). Then we look inside the volume, first with <b>slicing</b> (2D cuts), then with <b>Direct Volume Rendering</b> (the whole volume at once).</div>
+<div class="flow"><span class="b">Grid data</span><span class="a">→</span><span class="b">Finite differences (slopes)</span><span class="a">→</span><span class="b">Hermite interpolation</span><span class="a">→</span><span class="b">Gradients: edges · normals · 2D TF</span><span class="a">→</span><span class="b">Slicing</span><span class="a">→</span><span class="b">DVR</span></div>
+
+<!-- ============ 1 ============ -->
+<h2>1. Why we need derivatives <span class="sl">slides 3–5 <span class="tag t2">★★</span></span></h2>
+<table>
+  <tr><th style="width:20%">Operator</th><th style="width:30%">Formula</th><th>Meaning</th><th style="width:28%">Use in visualization</th></tr>
+  <tr><td><b>Gradient</b> (of scalar φ)</td><td class="m">∇φ = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z)</td><td>Vector pointing to the <b>fastest increase</b>; its length = how fast</td><td>Edges / material boundaries, surface normals for shading, 2D transfer functions</td></tr>
+  <tr><td>Directional derivative</td><td class="m">D<sub>u</sub>φ = ∇φ · u</td><td>Rate of change along direction u</td><td>Change along a ray or a line</td></tr>
+  <tr><td>Divergence (of vector F)</td><td class="m">∂f/∂x + ∂g/∂y + ∂h/∂z</td><td>Is flow spreading out (source) or coming in (sink)?</td><td>Sources / sinks in vector fields</td></tr>
+  <tr><td>Curl (of vector F)</td><td class="m">∇ × F</td><td>How much the flow <b>rotates</b></td><td>Vortex detection</td></tr>
+</table>
+<p class="m" style="font-size:9.5pt">Identities: curl(grad φ) = 0 &nbsp;·&nbsp; div(curl F) = 0</p>
+<p><b>Edge detection (sl. 4–5):</b> image → gradient magnitude |∇I| (bright where intensity jumps) → gradient direction → contour. <b>An edge is where |∇I| is large.</b> The same idea in 3D finds boundaries between materials in a volume.</p>
+
+<!-- ============ 2 ============ -->
+<h2>2. Finite difference methods <span class="sl">slides 6–7 <span class="tag t3">★★★</span></span></h2>
+<p>We know only values <span class="m">u<sub>i</sub></span> at grid points spaced <span class="m">Δx</span> apart, so we estimate slopes from neighbouring values. The method is based on the <b>Taylor series</b>:</p>
+<div class="formula"><div class="row">f(x) = f(x₀) + f′(x₀)(x−x₀) + f″(x₀)/2! · (x−x₀)² + f‴(x₀)/3! · (x−x₀)³ + …</div></div>
+
+<table>
+  <tr><th>Method</th><th>Formula</th><th>Points used</th><th>Error</th><th>When</th></tr>
+  <tr><td><b>Forward</b></td><td class="m">(u<sub>i+1</sub> − u<sub>i</sub>) / Δx</td><td>i, i+1</td><td class="m">O(Δx)</td><td>left boundary</td></tr>
+  <tr><td><b>Backward</b></td><td class="m">(u<sub>i</sub> − u<sub>i−1</sub>) / Δx</td><td>i−1, i</td><td class="m">O(Δx)</td><td>right boundary</td></tr>
+  <tr><td><b>Central</b></td><td class="m">(u<sub>i+1</sub> − u<sub>i−1</sub>) / 2Δx</td><td>i−1, i+1</td><td class="m"><b>O(Δx²)</b></td><td>interior: <b>most accurate</b></td></tr>
+</table>
+<p><b>Why central is better:</b> write the Taylor series for u<sub>i+1</sub> (step +Δx) and u<sub>i−1</sub> (step −Δx) and <b>subtract</b>. The f″ terms cancel, so the leading error is of order Δx² instead of Δx.</p>
+
+<div class="ex">u = x², values <span class="m">u = 1, 4, 9</span> at x = 1, 2, 3 (Δx = 1). Slope at x = 2: forward = (9−4)/1 = <b>5</b>, backward = (4−1)/1 = <b>3</b>, central = (9−1)/2 = <b>4</b> ✓ (exact 2x = 4).</div>
+
+<h3>Second-order (mixed) derivative, slide 7</h3>
+<div style="display:flex; align-items:center; gap:8px">
+  <div class="stencil">
+    <div class="r">−1,+1</div><div>&nbsp;</div><div class="r">+1,+1</div>
+    <div>&nbsp;</div><div class="c">i,j</div><div>&nbsp;</div>
+    <div class="r">−1,−1</div><div>&nbsp;</div><div class="r">+1,−1</div>
+  </div>
+  <div style="flex:1">
+    <div class="formula" style="margin:0">
+      <div class="row">∂²u/∂x∂y = ∂/∂x (∂u/∂y): apply the central difference <b>twice</b></div>
+      <div class="row">(∂²u/∂x∂y)<sub>i,j</sub> ≈ [ (∂u/∂y)<sub>i+1,j</sub> − (∂u/∂y)<sub>i−1,j</sub> ] / 2Δx</div>
+      <div class="row">(∂u/∂y)<sub>i±1,j</sub> ≈ [ u<sub>i±1,j+1</sub> − u<sub>i±1,j−1</sub> ] / 2Δy</div>
+      <div class="row"><b>⇒ (u<sub>i+1,j+1</sub> − u<sub>i+1,j−1</sub> − u<sub>i−1,j+1</sub> + u<sub>i−1,j−1</sub>) / 4ΔxΔy</b> &nbsp;<span class="note">uses the 4 diagonal corners (red dots); error O(Δx²) + O(Δy²)</span></div>
+    </div>
+  </div>
+</div>
+<p style="font-size:9.3pt"><i>Extra (standard, not on slide):</i> pure second derivative <span class="m">∂²u/∂x² ≈ (u<sub>i+1</sub> − 2u<sub>i</sub> + u<sub>i−1</sub>)/Δx²</span>.</p>
+<div class="exam">Finite differences approximate derivatives on grids using Taylor-series expansion; central differences are second-order accurate O(Δx²), whereas forward/backward are first-order O(Δx) and are used at boundaries.</div>
+
+<!-- ============ 3 ============ -->
+<h2>3. Cubic Hermite interpolation <span class="sl">slides 8–10 <span class="tag t3">★★★</span></span></h2>
+<div class="idea"><b>Problem:</b> linear interpolation joins grid values with straight segments, so the curve has <b>kinks</b> at grid points (the slope jumps). <b>Idea:</b> use a cubic <span class="m">f(t) = at³ + bt² + ct + d</span>. Four unknowns need four known values; like linear, stay within the two end points and use their <b>2 values + 2 slopes</b>. The slopes come from <b>finite differences</b> (section 2). This is the "application of the first derivative".</div>
+
+<div class="formula">
+  <div class="row"><b>p(t) = h₀₀(t)·p₀ + h₁₀(t)·m₀ + h₀₁(t)·p₁ + h₁₁(t)·m₁</b>, &nbsp; t ∈ [0, 1]</div>
+  <div class="row">= (2t³ − 3t² + 1)p₀ + (t³ − 2t² + t)m₀ + (−2t³ + 3t²)p₁ + (t³ − t²)m₁</div>
+  <div class="note">p₀, p₁ = values at the two ends · m₀, m₁ = slopes there · basis functions = cubic weights for the known values</div>
+</div>
+
+<table>
+  <tr><th>Basis</th><th>Expanded</th><th>Factorised</th><th>Bernstein</th><th>Weight for</th><th>At t = 0</th><th>At t = 1</th></tr>
+  <tr><td class="m">h₀₀</td><td class="m">2t³ − 3t² + 1</td><td class="m">(1+2t)(1−t)²</td><td class="m">B₀ + B₁</td><td>p₀</td><td>1</td><td>0</td></tr>
+  <tr><td class="m">h₁₀</td><td class="m">t³ − 2t² + t</td><td class="m">t(1−t)²</td><td class="m">⅓ B₁</td><td>m₀</td><td>0 (slope 1)</td><td>0</td></tr>
+  <tr><td class="m">h₀₁</td><td class="m">−2t³ + 3t²</td><td class="m">t²(3−2t)</td><td class="m">B₂ + B₃</td><td>p₁</td><td>0</td><td>1</td></tr>
+  <tr><td class="m">h₁₁</td><td class="m">t³ − t²</td><td class="m">t²(t−1)</td><td class="m">−⅓ B₂</td><td>m₁</td><td>0</td><td>0 (slope 1)</td></tr>
+</table>
+<p><b>Bernstein polynomials:</b> <span class="m">B<sub>n,k</sub>(t) = <sup>n</sup>C<sub>k</sub> · t<sup>k</sup> (1−t)<sup>n−k</sup></span>, here n = 3 (cubic).</p>
+<p><b>Why it works:</b> at t = 0 only h₀₀ = 1 → curve <b>starts at p₀</b>; at t = 1 only h₀₁ = 1 → <b>ends at p₁</b>. h₁₀ and h₁₁ vanish at both ends but set the <b>end slopes</b> to m₀ and m₁. Adjacent intervals share the same slope at the shared grid point → <b>smooth (C¹) curve, no kinks</b>.</p>
+
+<div class="ex">p₀ = 0, p₁ = 0, m₀ = +1, m₁ = −1 (a "hump"). At t = 0.5: h₀₀ = h₀₁ = 0.5, h₁₀ = 0.125, h₁₁ = −0.125 ⇒ p = 0 + 0.125(1) + 0 + (−0.125)(−1) = <b>0.25</b>. Linear interpolation would give 0 and miss the hump.</div>
+
+<table>
+  <tr><th></th><th>Nearest neighbour</th><th>Linear</th><th>Cubic Hermite</th></tr>
+  <tr><td>Uses</td><td>1 value</td><td>2 values</td><td>2 values + 2 slopes</td></tr>
+  <tr><td>Result</td><td>steps (discontinuous)</td><td>continuous, kinks at grid points</td><td><b>smooth: value and slope continuous</b></td></tr>
+  <tr><td>Cost</td><td>lowest</td><td>low</td><td>higher (needs slopes)</td></tr>
+</table>
+
+<h3>Bicubic Hermite (2D), slide 11</h3>
+<p>Same procedure as <b>bilinear</b>, but each 1D step uses cubic Hermite (values + slopes at the 4 corners c₀₀, c₁₀, c₀₁, c₁₁):</p>
+<ol>
+  <li>Along x on the <b>bottom</b> edge (c₀₀ → c₁₀) at t<sub>x</sub> → value <b>a</b></li>
+  <li>Along x on the <b>top</b> edge (c₀₁ → c₁₁) at t<sub>x</sub> → value <b>b</b></li>
+  <li>Along y between a and b at t<sub>y</sub> → final value <b>c</b></li>
+</ol>
+<div class="exam">Cubic Hermite interpolation uses the two end values and their slopes (from finite differences) with cubic basis functions h₀₀, h₁₀, h₀₁, h₁₁; the interpolant passes through the data and matches slopes at grid points, giving a smooth curve without the kinks of linear interpolation.</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. Gradients in unstructured grids <span class="sl">slide 12 <span class="tag t2">★★</span></span></h2>
+<table>
+  <tr><th>Structured grid</th><th>Unstructured grid</th></tr>
+  <tr><td>Neighbours found by <b>index</b> (i±1, j±1) → finite differences directly</td><td>No indices, so neighbours must be found with a <b>neighbourhood function</b>: <b>k-nearest neighbours</b> or <b>spherical neighbours</b> (radius r)</td></tr>
+</table>
+<ol>
+  <li><b>Find neighbours</b> P₁…P<sub>N</sub> of point P₀ (kNN or radius r).</li>
+  <li><b>Taylor equation per neighbour:</b> <span class="m">f<sub>i</sub> = f₀ + f<sub>x</sub>(x<sub>i</sub>−x₀) + f<sub>y</sub>(y<sub>i</sub>−y₀) + f<sub>z</sub>(z<sub>i</sub>−z₀)</span> → N equations, 3 unknowns → <b>over-determined system</b>.</li>
+  <li><b>Covariance matrix</b> of neighbour positions <span class="m">R = {r<sub>ab</sub>}, r<sub>ab</sub> = Σ (a₀ − a<sub>i</sub>)(b₀ − b<sub>i</sub>)</span>, a, b ∈ {x, y, z}: the "influence" of each neighbour's physical location.</li>
+  <li>Assume the <b>influence on geometry = influence on attribute values</b> → solve (Cramer's rule) for <b>directional weights W<sub>i</sub><sup>a</sup></b>.</li>
+  <li><b>Gradient:</b> <span class="m">f<sub>a</sub> = Σ<sub>i</sub> W<sub>i</sub><sup>a</sup> (f<sub>i</sub> − f₀)</span>, &nbsp; ∇f = (f<sub>x</sub>, f<sub>y</sub>, f<sub>z</sub>)</li>
+</ol>
+<div class="idea"><b>Intuition:</b> fit the best tilted plane through the neighbours' values (least squares). The plane's tilt is the gradient.</div>
+
+<!-- ============ 5 ============ -->
+<h2>5. 3D slicing <span class="sl">slides 13–16 <span class="tag t3">★★★</span></span></h2>
+<div class="two">
+<div>
+<p><b>Requirements:</b> a 3D volume + a 2D slicing plane.</p>
+<p><b>Method:</b></p>
+<ol>
+  <li>Determine the <b>intersection</b> of the plane with the volume (positional information).</li>
+  <li><b>Resample</b> the data on the plane in a <b>gridded format</b>. Plane points rarely land on voxels, so interpolate (trilinear).</li>
+  <li>Apply a <b>colour map</b> on the plane.</li>
+</ol>
+</div>
+<div>
+<table>
+  <tr><th></th><th>Orthographic</th><th>Oblique</th></tr>
+  <tr><td>Plane</td><td>⊥ to a coordinate axis</td><td>any orientation</td></tr>
+  <tr><td>Example</td><td>CT slices 20, 30, 40…</td><td>tilted cut through a head</td></tr>
+  <tr><td>Resampling</td><td>aligned with the grid: simple</td><td>cuts across voxels: <b>interpolation essential</b></td></tr>
+  <tr><td>Strength</td><td>fast, familiar</td><td>shows non-axis-aligned structures</td></tr>
+</table>
+</div>
+</div>
+<div class="warn"><b>Limitation:</b> a slice shows only one 2D cross-section, so the 3D context is lost and you must browse many slices. This motivates <b>DVR</b>. Slices are also the <b>building blocks of texture-based DVR</b> (proxy polygons, RTVG03), hence "3D slicing plays a major role in DVR".</div>
+
+<!-- ============ 6 ============ -->
+<h2>6. Direct Volume Rendering: introduction <span class="sl">slides 17–22 <span class="tag t3">★★★</span></span></h2>
+<p><b>DVR</b> = an <b>exploratory</b> method that renders an image of the scalar field inside a 3D volume <b>directly</b>, using <b>optical properties</b> (emitted colour + absorption/opacity). It exploits <b>transparency to "see through"</b> certain materials.</p>
+<p><b>Assumption:</b> the volume contains <b>several materials forming layers</b>, with <b>definite inter-material boundaries</b>.</p>
+<table>
+  <tr><th></th><th>Isosurface extraction</th><th>Direct Volume Rendering</th></tr>
+  <tr><td>Output</td><td>intermediate <b>geometry</b> (surface at one isovalue)</td><td>image straight from the volume, <b>no geometry</b></td></tr>
+  <tr><td>Shows</td><td>one opaque surface; interior lost</td><td>many materials at once, semi-transparent</td></tr>
+  <tr><td>Classification</td><td>binary (inside / outside the isovalue)</td><td>continuous, via a transfer function (colour + opacity)</td></tr>
+  <tr><td>Cost</td><td>extract once, then fast to render</td><td>heavier: samples along every ray</td></tr>
+</table>
+<p><b>Applications:</b> medical CT/MRI (head, angiography) · <b>airport baggage scanning</b> (interactive 3D exploration) · <b>tokamak plasma simulation</b> · geology, archaeology, material science (see RTVG01).</p>
+<p><b>References (sl. 21):</b> Real-Time Volume Graphics slides <b>01</b> Theory, <b>03</b> GPU-based rendering, <b>05</b> Transfer functions · Peikert raycasting · Engel et al. 2001 (pre-integration). <i>These are the next decks.</i></p>
+<div class="exam">Unlike isosurface extraction, DVR generates the image directly from the volume using optical properties, exploiting transparency to see through materials; it assumes the volume contains layered materials with definite boundaries.</div>
+
+<!-- ============ 7 ============ -->
+<h2>7. Likely questions with model answers</h2>
+<div class="qa"><div class="q">Q1. Compare forward, backward and central differences. Which is most accurate and why? (3)</div>
+<div class="a">Forward (u<sub>i+1</sub>−u<sub>i</sub>)/Δx and backward (u<sub>i</sub>−u<sub>i−1</sub>)/Δx use one neighbour, error O(Δx). Central (u<sub>i+1</sub>−u<sub>i−1</sub>)/2Δx uses both, error O(Δx²). Subtracting the Taylor expansions for x±Δx cancels the second-derivative term, so central is more accurate. Forward/backward are used at boundaries.</div></div>
+
+<div class="qa"><div class="q">Q2. Why are gradients needed in volume visualization? (2)</div>
+<div class="a">(i) Gradient magnitude marks material boundaries/edges. (ii) Gradient direction is the surface normal for shading in DVR. (iii) Input to 2D transfer functions (value × |∇|). (iv) Slopes for smooth Hermite interpolation.</div></div>
+
+<div class="qa"><div class="q">Q3. Explain cubic Hermite interpolation. Why prefer it over linear? (4)</div>
+<div class="a">A cubic has 4 unknowns, so it is constrained by the two end values p₀, p₁ and slopes m₀, m₁ (slopes from finite differences): p(t) = h₀₀p₀ + h₁₀m₀ + h₀₁p₁ + h₁₁m₁, with h₀₀ = 2t³−3t²+1, h₁₀ = t³−2t²+t, h₀₁ = −2t³+3t², h₁₁ = t³−t². It passes through the data and matches slopes, so adjacent pieces join smoothly; linear interpolation has kinks at grid points.</div></div>
+
+<div class="qa"><div class="q">Q4. How is bicubic Hermite interpolation performed? (2)</div>
+<div class="a">As in bilinear: interpolate (cubic Hermite) along x on the bottom and top edges of the cell to get a and b, then along y between a and b to get c.</div></div>
+
+<div class="qa"><div class="q">Q5. How are gradients computed on unstructured grids? (3)</div>
+<div class="a">No indices, so neighbours are found by kNN or radius search. Each neighbour gives a first-order Taylor equation (over-determined system). The covariance matrix of neighbour positions gives directional weights W<sub>i</sub><sup>a</sup> (assuming geometric influence = attribute influence); gradient f<sub>a</sub> = ΣW<sub>i</sub><sup>a</sup>(f<sub>i</sub>−f₀).</div></div>
+
+<div class="qa"><div class="q">Q6. Explain 3D slicing; differentiate orthographic and oblique slicing. (3)</div>
+<div class="a">Intersect the plane with the volume, resample the data on the plane as a grid, colour-map it. Orthographic planes are axis-perpendicular, grid-aligned and simple; oblique planes have any orientation, need interpolation, and reveal non-axis-aligned structures. Both lose 3D context.</div></div>
+
+<div class="qa"><div class="q">Q7. Differentiate isosurface extraction and DVR. (3)</div>
+<div class="a">See the table in section 6: geometry vs none, one opaque surface vs semi-transparent multi-material view, binary vs transfer-function classification, cheaper vs costlier.</div></div>
+
+<div class="qa"><div class="q">Q8 (B-style). Airport security engineer with 3D CT scans of luggage: describe a visualization workflow. (5)</div>
+<div class="a"><b>Data:</b> 3D density volume per bag. <b>Gradients:</b> central differences → |∇| for object boundaries, normals for shading. <b>Slicing:</b> orthographic slices for a quick scan, oblique slices for tilted objects. <b>DVR:</b> make clothing (low density) transparent, metal/dense material opaque and coloured, so you see through the clothing. <b>VA loop:</b> the operator flags a region → zoom/segment → adjust settings → verify; findings refine thresholds.</div></div>
+
+<div class="foot">DAS732 · Deck 11-03_05 · Gradients, Interpolation, Slicing &amp; DVR intro</div>
+</body>
+</html>
