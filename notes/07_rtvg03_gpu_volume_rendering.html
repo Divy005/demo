@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAS732 Notes – GPU-Based Volume Rendering (RTVG03)</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1d2330; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #14213d; letter-spacing: -0.3px; }
+  .sub { color: #5b6475; font-size: 9.5pt; margin-bottom: 10px; }
+  h2 { font-size: 12.5pt; color: #fff; background: #1f4e79; padding: 5px 10px; border-radius: 5px; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .sl { font-size: 8.5pt; font-weight: 500; opacity: .85; }
+  h3 { font-size: 10.8pt; color: #1f4e79; margin: 10px 0 4px; border-bottom: 1.5px solid #d5deea; padding-bottom: 2px; }
+  p { margin: 3px 0 6px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1.5px 0; }
+  b { color: #10203a; }
+  .formula { background: #fff8e6; border: 1.5px solid #e8b931; border-radius: 6px; padding: 7px 11px; margin: 6px 0 8px; font-family: "Cambria Math", "Cambria", "Times New Roman", serif; font-size: 11pt; }
+  .formula .row { margin: 2px 0; }
+  .formula .note { font-family: inherit; font-size: 9pt; color: #6b5a1e; font-style: italic; }
+  .idea { background: #eef5fc; border-left: 4px solid #3b82c4; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam { background: #ecf8ef; border-left: 4px solid #2f9e55; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam::before { content: "✍ EXAM LINE  "; font-weight: 700; color: #217a40; font-size: 8.5pt; letter-spacing: .4px; }
+  .warn { background: #fdf0f0; border-left: 4px solid #d64545; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .ex { background: #f6f4fb; border: 1px dashed #8d7bc4; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
+  .ex::before { content: "Worked example  "; font-weight: 700; color: #5a4699; font-size: 8.5pt; letter-spacing: .3px; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 9px; font-size: 9.6pt; }
+  th { background: #e3eaf3; color: #14213d; text-align: left; padding: 4px 7px; border: 1px solid #c4d0df; }
+  td { padding: 4px 7px; border: 1px solid #d3dbe6; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .m { font-family: "Cambria Math", "Cambria", "Times New Roman", serif; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 8px; font-size: 9.3pt; }
+  .flow span.b { background: #1f4e79; color: #fff; padding: 3px 8px; border-radius: 4px; }
+  .flow span.a { color: #1f4e79; font-weight: 700; }
+  table, .formula, .ex, .exam, .idea, .warn, .qa, ol, .two { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 6px; border-radius: 9px; margin-left: 4px; vertical-align: middle; }
+  .t3 { background: #d64545; color: #fff; } .t2 { background: #e8a33b; color: #fff; } .t1 { background: #9aa5b5; color: #fff; }
+  .stencil { display: inline-grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 22px); gap: 2px; font-size: 8pt; text-align: center; vertical-align: middle; margin-right: 10px; }
+  .stencil div { border: 1px solid #b9c4d3; line-height: 20px; border-radius: 3px; }
+  .stencil .r { background: #f3c4c4; } .stencil .c { background: #fff3c4; }
+  .qa { margin: 5px 0 8px; }
+  .qa .q { font-weight: 700; color: #14213d; }
+  .qa .a { margin-left: 10px; }
+  .foot { font-size: 8pt; color: #8a93a3; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>GPU-Based Volume Rendering: Image-Order vs Object-Order</h1>
+<div class="sub">DAS732 · Deck <b>RTVG03_VolumeRendering</b> · <b>slides 1–9 only</b> · Lecture 5 Nov · Priority <span class="tag t2">★★ good</span> (a short "compare" question, 2–3 marks)</div>
+
+<div class="idea"><b>Big picture.</b> RTVG01 gave the <b>formula</b>: composite the samples along each ray. Done in software, that is very slow (<i>samples per ray × pixels</i>). This deck shows the <b>same computation done in a different loop order</b>, so that the <b>GPU</b> can do it in <b>real time</b>. 🎤 <i>"It's the same methodology. You just look at it in a different light because now we are using a GPU."</i></div>
+<div class="warn">🎤 Ma'am covered only slides 1–9, then said: <i>"There are more details in the slide which are not required… cube–slice intersection… we study it in the graphics course, we don't need it here."</i> <b>Stop at slide 9.</b></div>
+
+<h2>1. Slide by slide <span class="sl">slides 1–9</span></h2>
+<table>
+<tr><th style="width:8%">Slide</th><th style="width:26%">Shows</th><th>Meaning</th></tr>
+<tr><td>1</td><td>Title: "[03] GPU-Based Volume Rendering"</td><td>Goal: real-time DVR on graphics hardware</td></tr>
+<tr><td>2</td><td>Eye → image plane (column of pixels) → data set (CT head)</td><td>The setup used in every following picture</td></tr>
+<tr><td>3</td><td>One yellow ray from the eye through one pixel, dots along it inside the data</td><td>One ray per pixel, <b>samples</b> taken along it and composited into that pixel's colour</td></tr>
+<tr><td>4</td><td>A fan of rays through every pixel. Box: <b>for each pixel { calculate color of the pixel }</b></td><td><b>Image-order approach</b> = ray casting (software)</td></tr>
+<tr><td>5</td><td>Same fan of rays; the <b>first sample of every ray</b> is marked, forming a blue line</td><td>The same sample position on all rays forms a <b>slice</b> through the data</td></tr>
+<tr><td>6</td><td>Blue slice; its contribution appears at all pixels at once</td><td>The whole slice is processed <b>together</b></td></tr>
+<tr><td>7–8</td><td>The blue slice moves deeper (2nd sample, 3rd sample…)</td><td>Step slice by slice through the volume</td></tr>
+<tr><td>9</td><td>Box: <b>for each slice { calculate contribution to the image }</b></td><td><b>Object-order approach</b> = slicing (GPU)</td></tr>
+</table>
+
+<h2>2. The two approaches <span class="sl"><span class="tag t2">★★</span></span></h2>
+<svg width="690" height="185" viewBox="0 0 690 185">
+ <defs><marker id="y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#d9a400"/></marker></defs>
+ <rect x="2" y="2" width="335" height="180" rx="8" fill="#f4f8fc" stroke="#c4d0df"/>
+ <rect x="352" y="2" width="335" height="180" rx="8" fill="#f4f8fc" stroke="#c4d0df"/>
+ <text x="14" y="20" font-size="11" font-weight="700" fill="#1f4e79">IMAGE-ORDER (ray casting)</text>
+ <text x="14" y="34" font-size="9.5" font-family="monospace">for each pixel { calculate colour of pixel }</text>
+ <polygon points="42,105 20,94 20,116" fill="#3b82c4"/><text x="12" y="132" font-size="9">eye</text>
+ <line x1="85" y1="50" x2="85" y2="160" stroke="#1d2330" stroke-width="6" stroke-dasharray="2,2"/><text x="60" y="175" font-size="9">image plane</text>
+ <rect x="150" y="55" width="150" height="105" fill="#2d2d2d" transform="rotate(-8 225 107)"/>
+ <text x="200" y="175" font-size="9">data set</text>
+ <g stroke="#e6c35c" stroke-width="0.8" opacity=".6"><line x1="42" y1="105" x2="325" y2="55"/><line x1="42" y1="105" x2="325" y2="150"/><line x1="42" y1="105" x2="325" y2="170"/></g>
+ <line x1="42" y1="105" x2="325" y2="95" stroke="#d9a400" stroke-width="2.5" marker-end="url(#y)"/>
+ <circle cx="85" cy="103.5" r="4" fill="#d64545"/>
+ <g fill="#fff" stroke="#1d2330"><circle cx="165" cy="100.7" r="3"/><circle cx="185" cy="100" r="3"/><circle cx="205" cy="99.3" r="3"/><circle cx="225" cy="98.6" r="3"/><circle cx="245" cy="97.9" r="3"/><circle cx="265" cy="97.2" r="3"/><circle cx="285" cy="96.5" r="3"/></g>
+ <text x="150" y="75" font-size="9" fill="#fff">one ray → all its samples</text>
+
+ <text x="364" y="20" font-size="11" font-weight="700" fill="#1f4e79">OBJECT-ORDER (slicing, GPU)</text>
+ <text x="364" y="34" font-size="9.5" font-family="monospace">for each slice { calculate contribution to image }</text>
+ <polygon points="392,105 370,94 370,116" fill="#3b82c4"/>
+ <line x1="435" y1="50" x2="435" y2="160" stroke="#1d2330" stroke-width="6" stroke-dasharray="2,2"/>
+ <rect x="500" y="55" width="150" height="105" fill="#2d2d2d" transform="rotate(-8 575 107)"/>
+ <g stroke="#d9a400" stroke-width="1.2"><line x1="392" y1="105" x2="680" y2="45"/><line x1="392" y1="105" x2="680" y2="80"/><line x1="392" y1="105" x2="680" y2="112"/><line x1="392" y1="105" x2="680" y2="145"/><line x1="392" y1="105" x2="680" y2="175"/></g>
+ <line x1="528" y1="58" x2="544" y2="166" stroke="#2f6fe0" stroke-width="6"/>
+ <line x1="560" y1="56" x2="576" y2="164" stroke="#2f6fe0" stroke-width="2" stroke-dasharray="4,3" opacity=".7"/>
+ <line x1="592" y1="54" x2="608" y2="162" stroke="#2f6fe0" stroke-width="2" stroke-dasharray="4,3" opacity=".5"/>
+ <g fill="#fff" stroke="#1d2330"><circle cx="440" cy="68" r="2.5"/><circle cx="440" cy="86" r="2.5"/><circle cx="440" cy="104" r="2.5"/><circle cx="440" cy="122" r="2.5"/><circle cx="440" cy="140" r="2.5"/></g>
+ <text x="470" y="178" font-size="9">slice = i-th sample of ALL rays → next slice…</text>
+</svg>
+
+<table>
+<tr><th style="width:20%"></th><th>Image-order</th><th>Object-order</th></tr>
+<tr><td>Outer loop</td><td><b>For each pixel</b> → calculate colour of the pixel</td><td><b>For each slice</b> → calculate its contribution to the image</td></tr>
+<tr><td>Driven by</td><td>the <b>image</b> (pixels)</td><td>the <b>object</b> (data volume)</td></tr>
+<tr><td>Method</td><td><b>Ray casting</b></td><td><b>3D slicing</b> (texture-based)</td></tr>
+<tr><td>Unit of work</td><td>one ray, all its samples</td><td>one slice = the same sample on all rays (a 2D image)</td></tr>
+<tr><td>Runs best on</td><td>software / CPU</td><td><b>GPU</b> (batch image compositing)</td></tr>
+<tr><td>Result</td><td colspan="2" style="text-align:center"><b>Same compositing (emission–absorption or MIP) → same image</b></td></tr>
+</table>
+<div class="idea"><b>Memory trick:</b> image-order asks <i>"what does this pixel see?"</i>; object-order asks <i>"what does this slice add to the picture?"</i></div>
+
+<h2>3. Why object-order on the GPU <span class="sl">transcript, 5 Nov <span class="tag t2">★★</span></span></h2>
+<ul>
+<li>🎤 <i>"GPUs are fashioned to work very efficiently with images. They can do compositing of images as a <b>batch operation</b> instead of going per pixel at a time, and that's where you gain the time."</i></li>
+<li>Instead of computing <b>one sample at a time</b>, compute a <b>batch of samples at a time</b>. A batch = a <b>slice</b> = an image.</li>
+<li>The responsibility for computation <b>shifts from the image to the object</b>, hence "object-order".</li>
+<li>Each slice's image is <b>composited</b> onto the result with the same formula as RTVG01 (back-to-front or front-to-back α-blending; MIP can also be done this way).</li>
+<li>Slices are chosen by the <b>view direction</b>. Some methods use <b>axis-aligned slices</b> in x, y and z and combine them.</li>
+<li>🎤 <i>"3D slicing is on its own a visualization method, but it is <b>repurposed for DVR</b> so we can run it on hardware, just as we repurposed <b>marching cubes</b> to do <b>oblique slicing</b>."</i></li>
+</ul>
+
+<h2>4. ✍ What to write by hand</h2>
+<div class="formula" style="font-family:inherit; font-size:10.3pt">
+<b>GPU-based volume rendering:</b> the same DVR compositing, but the loops are reordered to run in real time on the GPU.<br><br>
+<b>Image-order</b> (software ray casting): <span class="m">for each pixel { calculate colour of pixel }</span>. One ray per pixel; sample along the ray; composite → pixel colour.<br>
+<b>Object-order</b> (GPU slicing): <span class="m">for each slice { calculate contribution to image }</span>. The i-th sample of all rays forms a slice through the data; composite slice by slice onto the image.<br><br>
+<b>Why GPU = object-order:</b> GPUs process <b>images in batch</b>. A slice is an image, so a whole slice is composited at once instead of pixel by pixel, which is faster.<br>
+<b>3D slicing is repurposed for DVR</b> (like marching cubes for oblique slicing). Slices follow the view direction (or axis-aligned x, y, z).<br>
+<b>Same compositing → same result</b>; only the loop order differs.<br>
+<i>+ draw the two sketches: one ray with dots (image-order) vs. one blue slice across all rays (object-order).</i>
+</div>
+
+<h2>5. Likely question</h2>
+<div class="qa"><div class="q">Q. Differentiate image-order and object-order approaches to volume rendering. Which suits GPUs and why? (3)</div>
+<div class="a"><b>Image-order</b> (ray casting) loops over the pixels of the image: for each pixel a ray is cast through the volume, samples are taken along it and composited into the pixel colour. This is the software approach. <b>Object-order</b> loops over the data: the volume is processed slice by slice, each slice holding the same sample position of all rays, and each slice's contribution is composited onto the image. Object-order suits <b>GPUs</b> because they composite whole images in a batch rather than one pixel at a time; 3D slicing is thus repurposed for DVR. Both use the same compositing equation and give the same result.</div></div>
+<div class="exam">Image-order = for each pixel, compute its colour (ray casting, software). Object-order = for each slice, compute its contribution to the image (3D slicing, GPU batch compositing). Same compositing, same result.</div>
+<div class="foot">DAS732 · RTVG03 GPU-Based Volume Rendering (slides 1–9) · slides + lecture transcript (5 Nov)</div>
+</body></html>
