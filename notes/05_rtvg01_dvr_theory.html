@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAS732 Notes – DVR Theory (RTVG01)</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1d2330; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #14213d; letter-spacing: -0.3px; }
+  .sub { color: #5b6475; font-size: 9.5pt; margin-bottom: 10px; }
+  h2 { font-size: 12.5pt; color: #fff; background: #1f4e79; padding: 5px 10px; border-radius: 5px; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .sl { font-size: 8.5pt; font-weight: 500; opacity: .85; }
+  h3 { font-size: 10.8pt; color: #1f4e79; margin: 10px 0 4px; border-bottom: 1.5px solid #d5deea; padding-bottom: 2px; }
+  p { margin: 3px 0 6px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1.5px 0; }
+  b { color: #10203a; }
+  .formula { background: #fff8e6; border: 1.5px solid #e8b931; border-radius: 6px; padding: 7px 11px; margin: 6px 0 8px; font-family: "Cambria Math", "Cambria", "Times New Roman", serif; font-size: 11pt; }
+  .formula .row { margin: 2px 0; }
+  .formula .note { font-family: inherit; font-size: 9pt; color: #6b5a1e; font-style: italic; }
+  .idea { background: #eef5fc; border-left: 4px solid #3b82c4; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam { background: #ecf8ef; border-left: 4px solid #2f9e55; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam::before { content: "✍ EXAM LINE  "; font-weight: 700; color: #217a40; font-size: 8.5pt; letter-spacing: .4px; }
+  .warn { background: #fdf0f0; border-left: 4px solid #d64545; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .ex { background: #f6f4fb; border: 1px dashed #8d7bc4; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
+  .ex::before { content: "Worked example  "; font-weight: 700; color: #5a4699; font-size: 8.5pt; letter-spacing: .3px; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 9px; font-size: 9.6pt; }
+  th { background: #e3eaf3; color: #14213d; text-align: left; padding: 4px 7px; border: 1px solid #c4d0df; }
+  td { padding: 4px 7px; border: 1px solid #d3dbe6; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .m { font-family: "Cambria Math", "Cambria", "Times New Roman", serif; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 8px; font-size: 9.3pt; }
+  .flow span.b { background: #1f4e79; color: #fff; padding: 3px 8px; border-radius: 4px; }
+  .flow span.a { color: #1f4e79; font-weight: 700; }
+  table, .formula, .ex, .exam, .idea, .warn, .qa, ol, .two { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 6px; border-radius: 9px; margin-left: 4px; vertical-align: middle; }
+  .t3 { background: #d64545; color: #fff; } .t2 { background: #e8a33b; color: #fff; } .t1 { background: #9aa5b5; color: #fff; }
+  .stencil { display: inline-grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 22px); gap: 2px; font-size: 8pt; text-align: center; vertical-align: middle; margin-right: 10px; }
+  .stencil div { border: 1px solid #b9c4d3; line-height: 20px; border-radius: 3px; }
+  .stencil .r { background: #f3c4c4; } .stencil .c { background: #fff3c4; }
+  .qa { margin: 5px 0 8px; }
+  .qa .q { font-weight: 700; color: #14213d; }
+  .qa .a { margin-left: 10px; }
+  .foot { font-size: 8pt; color: #8a93a3; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Direct Volume Rendering: Theory &amp; Compositing</h1>
+<div class="sub">DAS732 Data Visualization · Deck <b>RTVG01_Theory</b> (36 slides, full deck) · Lectures 3 &amp; 5 Nov · Priority from the lecture transcript: <span class="tag t3">★★★ must</span> <span class="tag t2">★★ good</span> <span class="tag t1">★ glance</span></div>
+
+<div class="idea"><b>The one question this deck answers:</b> a ray of light passes through a volume (a CT scan) and reaches the eye. <b>What colour does it arrive with?</b> Answer in 3 steps: <b>(1) physics</b>: what light can do inside material → <b>(2) the formula</b>: the volume rendering integral → <b>(3) make it computable</b>: chop the ray into small steps → opacity → compositing loop.</div>
+<div class="flow"><span class="b">4 optical effects</span><span class="a">→</span><span class="b">keep emission + absorption</span><span class="a">→</span><span class="b">Volume rendering integral</span><span class="a">→</span><span class="b">Riemann sum</span><span class="a">→</span><span class="b">Opacity A<sub>i</sub>, colour C<sub>i</sub></span><span class="a">→</span><span class="b">Back-to-front / Front-to-back</span><span class="a">→</span><span class="b">Early ray termination</span></div>
+
+<div class="warn"><b>Why this deck matters:</b> last year's <b>A1(b) "Why is scattering of light not considered in DVR?"</b> comes from slides 10–11, and ma'am said a <i>"variant of this"</i> can come again. She spent most of the 5 Nov lecture on the <b>integral → opacity → front-to-back / early ray termination</b> derivation.</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. Pipeline &amp; applications <span class="sl">slides 1–9 <span class="tag t1">★</span></span></h2>
+<div class="flow"><span class="b">Data set (stack of CT/MRI slices)</span><span class="a">→</span><span class="b">3D rendering (volume)</span><span class="a">→</span><span class="b">Classification (which voxel is skin, bone…)</span></div>
+<p>Goal: do this <b>in real time on commodity graphics hardware</b> (normal GPUs). DVR produces an <b>image directly</b> from the volume, with no surface geometry extracted (unlike marching cubes).</p>
+<table>
+<tr><th style="width:24%">Field</th><th>Example on slide</th></tr>
+<tr><td>Medicine</td><td>CT human head, CT angiography (blood vessels)</td></tr>
+<tr><td>Geology</td><td>Deformed plasticine model, fossil limestone layers</td></tr>
+<tr><td><b>Archaeology</b> 🎤</td><td>Greek statue, vase: <b>heritage objects can't be cut open</b>, so we scan them and look inside <b>non-invasively</b> (ma'am stressed this, like luggage scanners)</td></tr>
+<tr><td>Material science / QC; Biology</td><td>Micro-CT of a compound material; CT of a soil sample</td></tr>
+<tr><td>Comp. science &amp; engineering; CS</td><td>Flow simulation volumes; visualizing (bad) pseudo-random numbers</td></tr>
+</table>
+
+<!-- ============ 2 ============ -->
+<h2>2. Physical model of radiative transfer <span class="sl">slides 10–11 <span class="tag t3">★★★</span></span></h2>
+<p>When light travels through a material, <b>four things</b> can change its energy:</p>
+<div style="display:flex; gap:12px; align-items:center">
+<svg width="300" height="150" viewBox="0 0 300 150" style="flex:none">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f4e79"/></marker>
+  <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa5b5"/></marker></defs>
+  <text x="4" y="14" font-size="10" font-weight="700" fill="#217a40">INCREASE</text>
+  <text x="4" y="86" font-size="10" font-weight="700" fill="#d64545">DECREASE</text>
+  <!-- emission -->
+  <rect x="2" y="18" width="142" height="58" rx="5" fill="#fff8e6" stroke="#e8b931"/>
+  <circle cx="72" cy="42" r="6" fill="#1d2330"/><line x1="72" y1="42" x2="22" y2="62" stroke="#1f4e79" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="80" y="66" font-size="9.5">true emission</text>
+  <!-- in-scatter -->
+  <circle cx="222" cy="42" r="6" fill="#9aa5b5"/><line x1="222" y1="42" x2="176" y2="62" stroke="#9aa5b5" stroke-width="2.5" marker-end="url(#ag)"/>
+  <line x1="260" y1="22" x2="228" y2="38" stroke="#9aa5b5" stroke-width="1.5" marker-end="url(#ag)"/><line x1="266" y1="44" x2="232" y2="43" stroke="#9aa5b5" stroke-width="1.5" marker-end="url(#ag)"/><line x1="250" y1="66" x2="228" y2="48" stroke="#9aa5b5" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="200" y="74" font-size="9.5" fill="#7b8494">in-scattering</text>
+  <!-- absorption -->
+  <rect x="2" y="90" width="142" height="58" rx="5" fill="#fff8e6" stroke="#e8b931"/>
+  <line x1="120" y1="100" x2="74" y2="118" stroke="#1f4e79" stroke-width="2.5"/><circle cx="72" cy="118" r="6" fill="#1d2330"/>
+  <line x1="68" y1="120" x2="40" y2="132" stroke="#1f4e79" stroke-width="1" marker-end="url(#ar)"/>
+  <text x="70" y="142" font-size="9.5">true absorption</text>
+  <!-- out-scatter -->
+  <line x1="270" y1="98" x2="226" y2="116" stroke="#9aa5b5" stroke-width="2.5"/><circle cx="222" cy="118" r="6" fill="#9aa5b5"/>
+  <line x1="220" y1="120" x2="186" y2="134" stroke="#9aa5b5" stroke-width="1" marker-end="url(#ag)"/>
+  <line x1="222" y1="122" x2="200" y2="146" stroke="#9aa5b5" stroke-width="1.5" marker-end="url(#ag)"/><line x1="218" y1="116" x2="190" y2="104" stroke="#9aa5b5" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="228" y="142" font-size="9.5" fill="#7b8494">out-scattering</text>
+</svg>
+<table style="margin:0">
+<tr><th>Effect</th><th>Energy</th><th>What happens (simply)</th></tr>
+<tr><td><b>True emission</b></td><td>↑</td><td>The material itself <b>gives off light</b> (glows)</td></tr>
+<tr><td>In-scattering</td><td>↑</td><td>Light from <b>other directions bounces into</b> the ray</td></tr>
+<tr><td><b>True absorption</b></td><td>↓</td><td>The material <b>swallows</b> part of the light</td></tr>
+<tr><td>Out-scattering</td><td>↓</td><td>Light from the ray <b>bounces away</b> in other directions</td></tr>
+</table>
+</div>
+<p>Slide 11 highlights only the yellow boxes. <b>DVR uses the emission–absorption model: both scattering terms are dropped.</b></p>
+<div class="idea"><b>Why drop scattering? (understand this)</b> Scattering <b>changes the direction</b> of light. To include it, at every sample you would have to collect light arriving from <b>all directions</b>, and those rays scatter again, and so on. That is extremely expensive. Without scattering, each ray is a <b>straight line</b> from the back of the volume to the eye, and at each sample energy only goes <b>up (emission) or down (absorption)</b>. 🎤 <i>"Scattering changes the path of light… we assume that the ray moves straight… we only consider the emission–absorption properties."</i></div>
+<div class="exam">Scattering (in- and out-) changes the path/direction of light, which would require tracking light from all directions at every sample: computationally too expensive. DVR therefore uses the <b>emission–absorption model</b>: the ray travels in a <b>straight line</b> and each sample only <b>adds energy (emission = colour)</b> or <b>removes energy (absorption = opacity)</b>.</div>
+<p style="font-size:9.3pt">🎤 Mapping to materials: emission → the <b>colour</b> a material gives (bone = white); absorption → how <b>opaque</b> it is (skin fairly transparent, muscle more, bone opaque). That is why you can "see through" skin and muscle to bone.</p>
+
+<!-- ============ 3 ============ -->
+<h2>3. Ray integration: building the formula <span class="sl">slides 12–18 <span class="tag t2">★★</span></span></h2>
+<p><b>Setup in every picture:</b> the ray starts at <span class="m">s₀</span> (back of the volume) with intensity <span class="m">I(s₀)</span> and travels along the viewing ray to the eye at <span class="m">s</span>. 🎤 Light physically goes back → eye; we cast the ray from the eye, which follows the same path.</p>
+<svg width="680" height="96" viewBox="0 0 680 96">
+  <defs><marker id="ak" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d2330"/></marker></defs>
+  <path d="M30,20 C120,62 230,70 330,74 L330,78 L30,78 Z" fill="#f3b6b6"/>
+  <path d="M330,40 C400,66 470,72 560,74 L560,78 L330,78 Z" fill="#f3b6b6" opacity=".85"/>
+  <line x1="30" y1="16" x2="30" y2="78" stroke="#1f4e79" stroke-width="4"/>
+  <line x1="330" y1="38" x2="330" y2="78" stroke="#1f4e79" stroke-width="3"/>
+  <line x1="20" y1="78" x2="600" y2="78" stroke="#1d2330" stroke-width="1.8" marker-end="url(#ak)"/>
+  <polygon points="612,78 640,66 640,90" fill="#3b82c4"/><circle cx="624" cy="78" r="4" fill="#1d2330"/>
+  <text x="22" y="93" font-size="10">s₀</text><text x="322" y="93" font-size="10">s̃</text><text x="590" y="93" font-size="10">s</text>
+  <text x="38" y="14" font-size="9.5">I(s₀): initial intensity</text>
+  <text x="120" y="50" font-size="9.5" fill="#a33">absorbed along the way: e^(−τ)</text>
+  <text x="340" y="34" font-size="9.5" fill="#1f4e79">emission q(s̃) at a point, also absorbed on its way</text>
+  <text x="470" y="62" font-size="9.5">eye</text>
+</svg>
+<table>
+<tr><th style="width:6%">Sl.</th><th style="width:34%">Step</th><th style="width:30%">Formula</th><th>Meaning</th></tr>
+<tr><td>12–13</td><td>Empty space (no absorption)</td><td class="m">I(s) = I(s₀)</td><td>All initial energy reaches the eye (flat bar)</td></tr>
+<tr><td>14</td><td>Add <b>absorption</b></td><td class="m">I(s) = I(s₀)·e<sup>−τ(s₀,s)</sup></td><td>Energy <b>decays exponentially</b> through material</td></tr>
+<tr><td>15</td><td>Define <b>extinction τ</b>, <b>absorption κ</b></td><td class="m">τ(s₁,s₂) = ∫<sub>s₁</sub><sup>s₂</sup> κ(s) ds</td><td>κ = absorption coefficient at a point; τ = total absorption accumulated (optical depth); <b>e<sup>−τ</sup> = fraction that survives</b></td></tr>
+<tr><td>16</td><td>One point <b>emits</b> energy q</td><td class="m">… + q(s̃)</td><td>Active emission at point s̃ (its colour)</td></tr>
+<tr><td>17</td><td>That emission is also absorbed</td><td class="m">… + q(s̃)·e<sup>−τ(s̃,s)</sup></td><td>It travels s̃ → eye, so it is dimmed by that distance</td></tr>
+<tr><td>18</td><td><b>Every</b> point emits → integral</td><td class="m">see box</td><td>Sum of all points' dimmed emission</td></tr>
+</table>
+<div class="formula"><div class="row"><b>Volume rendering integral (emission–absorption):</b></div>
+<div class="row" style="font-size:12.5pt">I(s) = I(s₀) · e<sup>−τ(s₀, s)</sup> &nbsp;+&nbsp; ∫<sub>s₀</sub><sup>s</sup> q(s̃) · e<sup>−τ(s̃, s)</sup> ds̃ &nbsp;&nbsp;&nbsp; with &nbsp; τ(s₁,s₂) = ∫<sub>s₁</sub><sup>s₂</sup> κ(t) dt</div>
+<div class="note">Term 1 = background light dimmed by everything in between. Term 2 = light emitted at every point, each dimmed by the material between that point and the eye.</div></div>
+<div class="idea"><b>Why an exponential?</b> 🎤 Each thin layer removes a <b>fraction of whatever is left</b>, like a <b>geometric progression</b>: 50% of 100, then 50% of 50… Multiplying many such fractions gives e<sup>−(sum of absorption)</sup>. Splitting the ray at s₁: e<sup>−τ(s₀,s)</sup> = e<sup>−τ(s₀,s₁)</sup>·e<sup>−τ(s₁,s)</sup>.</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. Ray casting: the software solution <span class="sl">slide 19 <span class="tag t2">★★</span></span></h2>
+<p>For <b>every pixel</b> of the image plane, shoot a ray from the eye through the volume, take <b>samples</b> along it, and evaluate the integral numerically. Needs <b>numerical integration</b> + <b>resampling</b> (interpolating values at sample points) ⇒ <b>high computational load</b>.</p>
+<p style="font-size:9.3pt">🎤 <i>"s samples per ray × p pixels… a very computationally intensive method"</i>, hence GPUs (RTVG03) and early ray termination (section 7).</p>
+
+<!-- ============ 5 ============ -->
+<h2>5. Numerical solution I: extinction → opacity <span class="sl">slides 20–28 <span class="tag t3">★★★</span></span></h2>
+<p>We can't integrate exactly, so chop the ray into equal steps of length <span class="m">Δt</span>, samples <span class="m">i = 0, 1, 2…</span> (the green bars).</p>
+<svg width="680" height="70" viewBox="0 0 680 70">
+  <path d="M20,52 C60,30 90,40 130,32 C170,26 200,40 240,30 C280,22 320,44 360,36 C400,30 430,10 460,38 L480,52 Z" fill="#f2b04a" opacity=".55"/>
+  <g fill="#8dc63f" stroke="#4f7d1c" stroke-width="1">
+   <rect x="20" y="40" width="40" height="12"/><rect x="60" y="34" width="40" height="18"/><rect x="100" y="34" width="40" height="18"/><rect x="140" y="28" width="40" height="24"/><rect x="180" y="34" width="40" height="18"/><rect x="220" y="30" width="40" height="22"/><rect x="260" y="26" width="40" height="26"/><rect x="300" y="38" width="40" height="14"/><rect x="340" y="34" width="40" height="18"/><rect x="380" y="30" width="40" height="22"/><rect x="420" y="16" width="40" height="36"/></g>
+  <line x1="12" y1="52" x2="560" y2="52" stroke="#1d2330" stroke-width="1.8" marker-end="url(#ak)"/>
+  <text x="16" y="66" font-size="9.5">i=0</text><text x="58" y="66" font-size="9.5">1</text><text x="98" y="66" font-size="9.5">2</text><text x="138" y="66" font-size="9.5">3 …</text>
+  <text x="425" y="66" font-size="9.5">← Δt →</text><text x="470" y="14" font-size="10" class="m">κ(t)</text>
+  <polygon points="572,52 600,40 600,64" fill="#3b82c4"/>
+  <text x="610" y="30" font-size="9" fill="#5b6475">area ≈ Σ bars</text>
+</svg>
+<table>
+<tr><th style="width:24%">Step</th><th style="width:44%">Formula</th><th>In words</th></tr>
+<tr><td>Riemann sum (sl. 21–22)</td><td class="m">τ(0,t) ≈ τ̃(0,t) = Σ<sub>i</sub> κ(i·Δt)·Δt</td><td>Area under κ ≈ sum of rectangles (height κ × width Δt)</td></tr>
+<tr><td>e of a sum = product (sl. 23–24)</td><td class="m">e<sup>−τ̃</sup> = e<sup>−Σ κ(iΔt)Δt</sup> = ∏<sub>i</sub> e<sup>−κ(iΔt)Δt</sup></td><td>Total survival = survival through step 0 × step 1 × …</td></tr>
+<tr><td><b>Opacity</b> (sl. 25–27)</td><td class="m"><b>A<sub>i</sub> = 1 − e<sup>−κ(iΔt)·Δt</sup></b> &nbsp;⇔&nbsp; 1 − A<sub>i</sub> = e<sup>−κ(iΔt)Δt</sup></td><td>A = 0 transparent, A = 1 opaque. <b>1 − A<sub>i</sub> = transparency</b> 🎤 "opacity = 1 − transparency"</td></tr>
+<tr><td>Total transparency (sl. 28)</td><td class="m">e<sup>−τ̃(0,t)</sup> = ∏<sub>i</sub> (1 − A<sub>i</sub>)</td><td>Product of transparencies of all steps</td></tr>
+</table>
+<div class="ex">Two steps with A = 0.5 and A = 0.8 → total transparency = (1−0.5)(1−0.8) = 0.1 → only 10% of the light behind them survives.</div>
+
+<!-- ============ 6 ============ -->
+<h2>6. Numerical solution II: emission → colour <span class="sl">slides 29–33 <span class="tag t3">★★★</span></span></h2>
+<table>
+<tr><th style="width:24%">Step</th><th style="width:44%">Formula</th><th>In words</th></tr>
+<tr><td>Discrete emission (sl. 29)</td><td class="m">q(t) ≈ C<sub>i</sub> = c(i·Δt)·Δt</td><td>C<sub>i</sub> = colour (RGB) contributed by sample i 🎤 "a proxy for the colour at that sample"</td></tr>
+<tr><td>Dim each colour (sl. 30–31)</td><td class="m">C̃ = Σ<sub>i</sub> C<sub>i</sub> · e<sup>−τ̃</sup></td><td>Each sample's colour reduced by what lies in front</td></tr>
+<tr><td>Substitute product (sl. 32)</td><td class="m">see box</td><td>Colour × transparency of all samples between it and the eye</td></tr>
+</table>
+<div class="formula"><div class="row" style="font-size:12.5pt">C̃ = Σ<sub>i=0</sub> C<sub>i</sub> · ∏<sub>j=0</sub><sup>i−1</sup> (1 − A<sub>j</sub>)</div>
+<div class="note">Final pixel colour = Σ (colour of sample i) × (transparency of everything in front of it)</div></div>
+<p><b>Make it recursive (slide 33)</b>, so a simple loop computes it:</p>
+<div class="formula"><div class="row" style="font-size:12.5pt">C′<sub>i</sub> = C<sub>i</sub> + (1 − A<sub>i</sub>) · C′<sub>i−1</sub></div></div>
+<table>
+<tr><th>Term</th><th>Label on slide</th></tr>
+<tr><td class="m">C′<sub>i</sub></td><td>Radiant energy <b>observed</b> at position i (accumulated so far)</td></tr>
+<tr><td class="m">C<sub>i</sub></td><td>Radiant energy <b>emitted</b> at position i</td></tr>
+<tr><td class="m">(1 − A<sub>i</sub>)</td><td><b>Absorption</b> at position i (fraction let through)</td></tr>
+<tr><td class="m">C′<sub>i−1</sub></td><td>Radiant energy observed at position i − 1 (everything behind)</td></tr>
+</table>
+
+<!-- ============ 7 ============ -->
+<h2>7. Back-to-front vs front-to-back · early ray termination <span class="sl">slides 34–36 <span class="tag t3">★★★</span></span></h2>
+<div class="two">
+<div class="formula"><div class="row"><b>Back-to-front</b> (start far, walk toward eye)</div>
+<div class="row" style="font-size:12pt">C′<sub>i</sub> = C<sub>i</sub> + (1 − A<sub>i</sub>) · C′<sub>i−1</sub></div>
+<div class="note">New sample adds its colour and dims everything behind it. No opacity bookkeeping. Follows the physical direction of light.</div></div>
+<div class="formula"><div class="row"><b>Front-to-back</b> (start at eye, walk inward)</div>
+<div class="row" style="font-size:12pt">C′<sub>i</sub> = C′<sub>i+1</sub> + (1 − A′<sub>i+1</sub>) · C<sub>i</sub></div>
+<div class="row" style="font-size:12pt">A′<sub>i</sub> = A′<sub>i+1</sub> + (1 − A′<sub>i+1</sub>) · A<sub>i</sub></div>
+<div class="note">Must also accumulate opacity A′. New sample is dimmed by everything already in front.</div></div>
+</div>
+<div class="formula" style="background:#fffbd0"><div class="row"><b>Early ray termination</b> (slide 35): <b>stop the calculation when A′<sub>i</sub> ≈ 1</b> (front-to-back only).</div>
+<div class="note">Once accumulated opacity ≈ 1 (e.g. the ray hits bone), (1 − A′) ≈ 0 → nothing behind can contribute → stop the ray.</div></div>
+<div class="idea">🎤 <b>Ma'am's explanation:</b> <i>"Why do we need front-to-back? Suppose you hit the bone, opacity 1… the colour stays constant behind that, so the ray can be terminated."</i> In <b>back-to-front</b> you start behind the bone and compute all those samples <b>for nothing</b>: <i>"only the last segment is useful"</i>. Since DVR is <i>"a highly computationally heavy method"</i>, front-to-back + early ray termination <b>reduces computation</b>.</div>
+<table>
+<tr><th></th><th>Back-to-front</th><th>Front-to-back</th></tr>
+<tr><td>Start</td><td>Far end of the ray</td><td>Eye / image plane</td></tr>
+<tr><td>Stored per step</td><td>Colour C′ only</td><td>Colour C′ <b>and</b> opacity A′</td></tr>
+<tr><td>Early ray termination</td><td>✗ (must process all samples)</td><td><b>✓ stop when A′ ≈ 1</b></td></tr>
+<tr><td>Cost</td><td>Wastes work on hidden samples</td><td>Faster for opaque material</td></tr>
+<tr><td>Result</td><td colspan="2" style="text-align:center">Identical final colour (same integral)</td></tr>
+</table>
+<div class="ex"><b>3 samples</b>, front → back: s1 (C=0.3, A=0.5), s2 (C=0.4, A=0.8), s3 (C=0.2, A=0.5).<br>
+<b>Front-to-back</b> (start C′=0, A′=0): s1 → C′ = 0 + 1·0.3 = <b>0.3</b>, A′ = 0.5 · s2 → C′ = 0.3 + 0.5·0.4 = <b>0.5</b>, A′ = 0.5 + 0.5·0.8 = <b>0.9</b> · s3 → C′ = 0.5 + 0.1·0.2 = <b>0.52</b>, A′ = 0.95.<br>
+<b>Back-to-front</b> (start at s3): C′ = 0.2 → s2: 0.4 + 0.2·0.2 = 0.44 → s1: 0.3 + 0.5·0.44 = <b>0.52</b> ✓ same.<br>
+<b>Early termination</b> at A′ ≥ 0.9 → stop after s2 → 0.50 ≈ 0.52 with less work.</div>
+
+<!-- ============ 8 ============ -->
+<h2>8. What to write in your handwritten notes <span class="sl">copy this page</span></h2>
+<ol>
+<li><b>DVR pipeline:</b> data set → 3D rendering → classification; real time on GPUs; image made directly, no geometry. Apps: medicine, geology, <b>archaeology (non-invasive)</b>, material science, biology, CFD.</li>
+<li><b>4 effects:</b> ↑ true emission, in-scattering · ↓ true absorption, out-scattering. <b>DVR = emission–absorption model, no scattering.</b></li>
+<li><b>Why no scattering:</b> scattering changes the light's path → would need light from all directions → too expensive. Assume a straight ray; each sample only adds (emission = colour) or removes (absorption = opacity) energy.</li>
+<li><b>Integral:</b> I(s) = I(s₀)e<sup>−τ(s₀,s)</sup> + ∫<sub>s₀</sub><sup>s</sup> q(s̃)e<sup>−τ(s̃,s)</sup>ds̃ ; τ = ∫κ ds (extinction), κ = absorption coeff., e<sup>−τ</sup> = surviving fraction. Background dimmed + every point's emission dimmed.</li>
+<li><b>Ray casting:</b> one ray per pixel, samples along the ray; numerical integration + resampling ⇒ high computational load.</li>
+<li><b>Discretize:</b> τ ≈ Σκ(iΔt)Δt (Riemann) → e<sup>−τ</sup> = ∏e<sup>−κΔt</sup> ; <b>A<sub>i</sub> = 1 − e<sup>−κ(iΔt)Δt</sup></b> ; e<sup>−τ</sup> = ∏(1−A<sub>i</sub>) ; C<sub>i</sub> = c(iΔt)Δt ; <b>C̃ = Σ C<sub>i</sub> ∏<sub>j&lt;i</sub>(1−A<sub>j</sub>)</b>.</li>
+<li><b>Back-to-front:</b> C′<sub>i</sub> = C<sub>i</sub> + (1−A<sub>i</sub>)C′<sub>i−1</sub>. <b>Front-to-back:</b> C′<sub>i</sub> = C′<sub>i+1</sub> + (1−A′<sub>i+1</sub>)C<sub>i</sub>, A′<sub>i</sub> = A′<sub>i+1</sub> + (1−A′<sub>i+1</sub>)A<sub>i</sub>.</li>
+<li><b>Early ray termination:</b> front-to-back, stop when A′ ≈ 1 (opaque, e.g. bone): nothing behind contributes → saves computation. Not possible back-to-front.</li>
+<li>Copy the 3-sample worked example (both directions = 0.52).</li>
+</ol>
+
+<!-- ============ 9 ============ -->
+<h2>9. Likely questions &amp; model answers <span class="sl">based on sample paper + lectures</span></h2>
+<div class="qa"><div class="q">Q1. Why is scattering of light not considered in direct volume rendering? (2) <span class="tag t3">sample paper</span></div>
+<div class="a">Scattering (in- and out-scattering) changes the direction of light, so at every sample light from all directions would have to be gathered: computationally too expensive. DVR uses the emission–absorption model: the ray travels straight from the back of the volume to the eye, and each sample only adds energy by emission (colour) or reduces it by absorption (opacity).</div></div>
+<div class="qa"><div class="q">Q2. Explain the optical model used in DVR and write the volume rendering integral. (3)</div>
+<div class="a">Of the four effects (true emission, in-scattering increase energy; true absorption, out-scattering decrease it), only emission and absorption are kept. I(s) = I(s₀)e<sup>−τ(s₀,s)</sup> + ∫q(s̃)e<sup>−τ(s̃,s)</sup>ds̃, with extinction τ = ∫κ ds. The first term is the background light attenuated through the volume; the second sums the light emitted at every point, attenuated on its way to the eye.</div></div>
+<div class="qa"><div class="q">Q3. How is the integral evaluated numerically? Define opacity. (3)</div>
+<div class="a">The ray is split into steps Δt (Riemann sum): τ ≈ Σκ(iΔt)Δt, so e<sup>−τ</sup> = ∏e<sup>−κ(iΔt)Δt</sup>. Defining opacity A<sub>i</sub> = 1 − e<sup>−κ(iΔt)Δt</sup> gives e<sup>−τ</sup> = ∏(1−A<sub>i</sub>); with colour C<sub>i</sub> = c(iΔt)Δt the pixel colour is C̃ = ΣC<sub>i</sub>∏<sub>j&lt;i</sub>(1−A<sub>j</sub>), computed recursively by compositing.</div></div>
+<div class="qa"><div class="q">Q4. Compare back-to-front and front-to-back compositing. Why is front-to-back preferred? (5)</div>
+<div class="a">Back-to-front: C′<sub>i</sub> = C<sub>i</sub> + (1−A<sub>i</sub>)C′<sub>i−1</sub>, starting from the far end; only colour is accumulated. Front-to-back: C′<sub>i</sub> = C′<sub>i+1</sub> + (1−A′<sub>i+1</sub>)C<sub>i</sub> and A′<sub>i</sub> = A′<sub>i+1</sub> + (1−A′<sub>i+1</sub>)A<sub>i</sub>, starting at the eye; opacity is also accumulated. Both give the same image, but front-to-back allows <b>early ray termination</b>: once A′ ≈ 1 (e.g. bone), samples behind cannot contribute, so the ray is stopped, which greatly reduces computation in this expensive method.</div></div>
+<div class="qa"><div class="q">Q5. Given samples (C, A) along a ray, compute the final colour. (2–3)</div>
+<div class="a">Apply front-to-back step by step (see worked example), state where early termination would stop.</div></div>
+
+<div class="foot">DAS732 · RTVG01 Introduction &amp; Theory · notes built from slides + lecture transcript (3 &amp; 5 Nov)</div>
+</body>
+</html>
