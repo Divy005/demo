@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAS732 Notes – GPU slicing, Transfer Functions, Pre/Post Classification</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1d2330; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #14213d; letter-spacing: -0.3px; }
+  .sub { color: #5b6475; font-size: 9.5pt; margin-bottom: 10px; }
+  h2 { font-size: 12.5pt; color: #fff; background: #1f4e79; padding: 5px 10px; border-radius: 5px; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 .sl { font-size: 8.5pt; font-weight: 500; opacity: .85; }
+  h3 { font-size: 10.8pt; color: #1f4e79; margin: 10px 0 4px; border-bottom: 1.5px solid #d5deea; padding-bottom: 2px; }
+  p { margin: 3px 0 6px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1.5px 0; }
+  b { color: #10203a; }
+  .formula { background: #fff8e6; border: 1.5px solid #e8b931; border-radius: 6px; padding: 7px 11px; margin: 6px 0 8px; font-family: "Cambria Math", "Cambria", "Times New Roman", serif; font-size: 11pt; }
+  .formula .row { margin: 2px 0; }
+  .formula .note { font-family: inherit; font-size: 9pt; color: #6b5a1e; font-style: italic; }
+  .idea { background: #eef5fc; border-left: 4px solid #3b82c4; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam { background: #ecf8ef; border-left: 4px solid #2f9e55; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .exam::before { content: "✍ EXAM LINE  "; font-weight: 700; color: #217a40; font-size: 8.5pt; letter-spacing: .4px; }
+  .warn { background: #fdf0f0; border-left: 4px solid #d64545; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 5px 5px 0; }
+  .ex { background: #f6f4fb; border: 1px dashed #8d7bc4; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
+  .ex::before { content: "Worked example  "; font-weight: 700; color: #5a4699; font-size: 8.5pt; letter-spacing: .3px; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 9px; font-size: 9.6pt; }
+  th { background: #e3eaf3; color: #14213d; text-align: left; padding: 4px 7px; border: 1px solid #c4d0df; }
+  td { padding: 4px 7px; border: 1px solid #d3dbe6; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .m { font-family: "Cambria Math", "Cambria", "Times New Roman", serif; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 8px; font-size: 9.3pt; }
+  .flow span.b { background: #1f4e79; color: #fff; padding: 3px 8px; border-radius: 4px; }
+  .flow span.a { color: #1f4e79; font-weight: 700; }
+  table, .formula, .ex, .exam, .idea, .warn, .qa, ol, .two { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 6px; border-radius: 9px; margin-left: 4px; vertical-align: middle; }
+  .t3 { background: #d64545; color: #fff; } .t2 { background: #e8a33b; color: #fff; } .t1 { background: #9aa5b5; color: #fff; }
+  .stencil { display: inline-grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 22px); gap: 2px; font-size: 8pt; text-align: center; vertical-align: middle; margin-right: 10px; }
+  .stencil div { border: 1px solid #b9c4d3; line-height: 20px; border-radius: 3px; }
+  .stencil .r { background: #f3c4c4; } .stencil .c { background: #fff3c4; }
+  .qa { margin: 5px 0 8px; }
+  .qa .q { font-weight: 700; color: #14213d; }
+  .qa .a { margin-left: 10px; }
+  .foot { font-size: 8pt; color: #8a93a3; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Image vs Object Order · Transfer Functions · Pre/Post Classification</h1>
+<div class="sub">DAS732 · Decks <b>RTVG03</b> (slides 1–9) + <b>RTVG05</b> (slides 1–11, 25–33) · Lecture 5 Nov · Priority from transcript: <span class="tag t3">★★★ must</span> <span class="tag t2">★★ good</span> <span class="tag t1">★ glance</span></div>
+
+<div class="warn"><b>Exam link:</b> last year's <b>A1(a)</b> asked about <b>pre- vs post-interpolative classification</b> (3 marks, "what kind of sampling for both"). Ma'am called the transfer function <i>"the last part of DVR and very important"</i>. She said the rest of RTVG03 (cube–slice intersection, GPU details) is <i>"not required"</i>, and mentioned pre-integration only in one sentence.</div>
+
+<!-- ========== RTVG03 ========== -->
+<h2>1. Image-order vs object-order (RTVG03) <span class="sl">RTVG03 slides 1–9 <span class="tag t2">★★</span></span></h2>
+<p>Same compositing formula as RTVG01; only the <b>order of the loops</b> changes, so that it can run in <b>real time on the GPU</b>.</p>
+<svg width="680" height="150" viewBox="0 0 680 150">
+ <defs><marker id="y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#d9a400"/></marker></defs>
+ <text x="10" y="14" font-size="10.5" font-weight="700" fill="#1f4e79">IMAGE-ORDER: for each pixel { colour of pixel }</text>
+ <polygon points="20,80 40,70 40,90" fill="#3b82c4"/><text x="8" y="104" font-size="9">eye</text>
+ <line x1="90" y1="30" x2="90" y2="130" stroke="#1d2330" stroke-width="5" stroke-dasharray="2,2"/><text x="66" y="144" font-size="9">image plane</text>
+ <rect x="150" y="30" width="150" height="100" fill="#333" transform="rotate(-8 225 80)"/>
+ <line x1="40" y1="80" x2="320" y2="66" stroke="#d9a400" stroke-width="2" marker-end="url(#y)"/>
+ <g fill="#fff" stroke="#1d2330"><circle cx="165" cy="74" r="3"/><circle cx="185" cy="73" r="3"/><circle cx="205" cy="72" r="3"/><circle cx="225" cy="71" r="3"/><circle cx="245" cy="70" r="3"/><circle cx="265" cy="69" r="3"/><circle cx="285" cy="68" r="3"/></g>
+ <text x="150" y="146" font-size="9">one ray per pixel, all its samples</text>
+ <text x="360" y="14" font-size="10.5" font-weight="700" fill="#1f4e79">OBJECT-ORDER: for each slice { contribution to image }</text>
+ <polygon points="370,80 390,70 390,90" fill="#3b82c4"/>
+ <line x1="440" y1="30" x2="440" y2="130" stroke="#1d2330" stroke-width="5" stroke-dasharray="2,2"/>
+ <rect x="500" y="30" width="150" height="100" fill="#333" transform="rotate(-8 575 80)"/>
+ <g stroke="#d9a400" stroke-width="1"><line x1="390" y1="80" x2="670" y2="20"/><line x1="390" y1="80" x2="670" y2="55"/><line x1="390" y1="80" x2="670" y2="90"/><line x1="390" y1="80" x2="670" y2="125"/><line x1="390" y1="80" x2="670" y2="150"/></g>
+ <line x1="525" y1="30" x2="540" y2="132" stroke="#2f6fe0" stroke-width="5"/>
+ <text x="500" y="146" font-size="9">i-th sample of ALL rays = one slice</text>
+</svg>
+<table>
+<tr><th></th><th>Image-order</th><th>Object-order</th></tr>
+<tr><td>Outer loop</td><td><b>For each pixel</b> → calculate its colour</td><td><b>For each slice</b> → calculate its contribution to the image</td></tr>
+<tr><td>Driven by</td><td>the image (pixels)</td><td>the object (data volume)</td></tr>
+<tr><td>Method</td><td><b>Ray casting</b> (software)</td><td><b>Slicing</b> (texture-based, GPU)</td></tr>
+<tr><td>Works on</td><td>one ray at a time</td><td>same sample of all rays at once (a 2D image)</td></tr>
+</table>
+<div class="idea">🎤 <b>Why object-order on GPUs:</b> <i>"GPUs are fashioned to work very efficiently with images. They can do compositing of images as a <b>batch operation</b> instead of going per pixel."</i> A slice is an image, so the GPU blends a whole slice in one go. <i>"3D slicing is repurposed for DVR, the same way marching cubes was repurposed for oblique slicing."</i> Slices are chosen by the view direction (or axis-aligned in x, y, z).</div>
+<div class="exam">Image-order (ray casting) loops over pixels and composites the samples along each pixel's ray: the software approach. Object-order loops over slices of the volume (the same sample position on all rays) and composites each slice's contribution onto the image: suited to GPUs, which composite whole images in batch. Same compositing, same result; only the loop order differs.</div>
+
+<!-- ========== TF ========== -->
+<h2>2. Classification &amp; transfer functions <span class="sl">RTVG05 slides 1–10 <span class="tag t3">★★★</span></span></h2>
+<p><b>Problem:</b> the volume holds only <b>one number per voxel</b> (e.g. CT density). The compositing formula needs a <b>colour C</b> and an <b>opacity A</b> for each sample. Something must turn the number into colour + opacity. That is the transfer function.</p>
+<div class="flow"><span class="b">scalar s</span><span class="a">→</span><span class="b" style="background:#5e8f1f">Transfer function</span><span class="a">→</span><span class="b">Emission RGB (colour)</span><span class="a">+</span><span class="b">Absorption A (opacity)</span></div>
+<ul>
+<li><b>Classification</b> (sl. 2–3): the user defines the <b>"look"</b> of the data: <b>which parts are transparent? which parts have which colour?</b> The user does this by defining a <b>transfer function</b>.</li>
+<li>🎤 <b>Classification = visually classifying materials</b> (skin, muscle, bone, vessels) using colour and opacity.</li>
+<li><b>Head examples</b> (sl. 2): same data, different TFs: skin surface opaque → skin semi-transparent with skull visible → only bone.</li>
+<li><b>Brain sequence</b> (sl. 4–9): starting from a grey CT box, changing the TF progressively reveals the brain, then the blood vessels, then colours them (red tissue, white vessels). <b>"Real-time update of the transfer function necessary!!!"</b>: the user tunes it interactively and must see the result immediately.</li>
+<li><b>TF editor</b> (sl. 10): the window shows the <b>histogram of scalar values</b> in the background. The user draws shapes (grey ramp, red trapezoid, purple region) that set colour and opacity for each value range. Below are three MRI results of different TFs. 🎤 Components (e.g. white, red, blue) can be enabled or disabled and combined.</li>
+</ul>
+<div class="idea">🎤 <b>Ma'am's key points on TFs</b><br>
+• Converts a <b>single value → 4 values (RGBA)</b>. Using the same value for R, G, B, A gives no flexibility, so we design the TF.<br>
+• Lets the analyst <b>highlight regions programmatically</b> (e.g. extract a tumour) <b>without changing the algorithm, only the TF</b>.<br>
+• Exterior only: give outer material (skin) opacity, so rendering stops there. See-through: vary alpha per material. <b>Bone only: α = 1 for bone, 0 for everything else</b>, which looks like an isosurface.<br>
+• <b>Advantage over isosurface:</b> real materials span a <b>range of values</b> (e.g. bone 0.9–1.1), not one isovalue. A TF colours the <b>whole range</b>; an isosurface needs a single value.<br>
+• <b>Designing the TF is itself a problem to solve</b> for each application. Earlier: manual editor dashboards; now ML can be used.</div>
+<div class="exam">A transfer function maps each scalar value to optical properties: colour (emission, RGB) and opacity (absorption, α). Defining it is <b>classification</b>: the user decides which materials are transparent and what colour each has (e.g. skin transparent, bone opaque white). Changing only the TF, not the algorithm, highlights different structures. Unlike an isosurface (one value), a TF can classify a whole range of values. It needs real-time updates, since the user tunes it interactively in a TF editor over the histogram.</div>
+
+<!-- ========== pre vs post ========== -->
+<h2>3. Pre- vs post-interpolative classification <span class="sl">RTVG05 slides 11, 25–27 <span class="tag t3">★★★</span></span></h2>
+<p><b>The issue:</b> we only know values at <b>grid points</b>, but samples on a ray fall <b>between</b> grid points, so we must <b>interpolate</b>. We also must apply the <b>TF</b>. <b>Which comes first?</b></p>
+<table>
+<tr><th style="width:18%"></th><th>Pre-interpolative (pre-classification)</th><th>Post-interpolative (post-classification)</th></tr>
+<tr><td>Order</td><td><b>TF first</b> at the grid points → <b>interpolate the colours/opacities</b></td><td><b>Interpolate the scalar values first</b> → <b>then apply the TF</b> to each sample</td></tr>
+<tr><td>What is interpolated</td><td>optical properties (colours)</td><td>data values</td></tr>
+<tr><td>Quality</td><td>Misses detail of the TF between grid points → <b>artifacts</b>, blocky/striped look</td><td><b>Much better</b>, smooth, follows the TF correctly</td></tr>
+<tr><td>Cost</td><td>cheaper</td><td>more samples → <b>more memory / computation</b></td></tr>
+</table>
+<div style="display:flex; gap:14px; align-items:flex-start">
+<svg width="330" height="150" viewBox="0 0 330 150" style="flex:none">
+ <text x="10" y="12" font-size="10" font-weight="700">PRE</text><text x="175" y="12" font-size="10" font-weight="700">POST</text>
+ <g transform="translate(0,0)">
+  <path d="M15,130 C50,128 60,20 75,22 C95,25 105,110 150,128" fill="#b9b0dd" stroke="#1d2330" stroke-width="1.5"/>
+  <line x1="15" y1="130" x2="155" y2="130" stroke="#1d2330"/><line x1="15" y1="130" x2="15" y2="18" stroke="#1d2330"/>
+  <circle cx="52" cy="130" r="3" fill="#fff" stroke="#000"/><circle cx="92" cy="130" r="3" fill="#fff" stroke="#000"/>
+  <line x1="52" y1="130" x2="52" y2="74" stroke="#666" stroke-dasharray="2,2"/><line x1="92" y1="130" x2="92" y2="62" stroke="#666" stroke-dasharray="2,2"/>
+  <line x1="52" y1="74" x2="15" y2="74" stroke="#666" stroke-dasharray="2,2"/><line x1="92" y1="62" x2="15" y2="62" stroke="#666" stroke-dasharray="2,2"/>
+  <line x1="20" y1="74" x2="20" y2="62" stroke="#e8a33b" stroke-width="4"/>
+  <text x="18" y="146" font-size="8.5">interpolate colours → misses peak</text>
+ </g>
+ <g transform="translate(165,0)">
+  <path d="M15,130 C50,128 60,20 75,22 C95,25 105,110 150,128" fill="#b9b0dd" stroke="#1d2330" stroke-width="1.5"/>
+  <line x1="15" y1="130" x2="155" y2="130" stroke="#1d2330"/><line x1="15" y1="130" x2="15" y2="18" stroke="#1d2330"/>
+  <circle cx="52" cy="130" r="3" fill="#fff" stroke="#000"/><circle cx="92" cy="130" r="3" fill="#fff" stroke="#000"/><circle cx="74" cy="130" r="3" fill="#e8a33b" stroke="#000"/>
+  <line x1="56" y1="124" x2="88" y2="124" stroke="#e8a33b" stroke-width="4"/>
+  <line x1="74" y1="130" x2="74" y2="22" stroke="#666" stroke-dasharray="2,2"/><line x1="74" y1="22" x2="15" y2="22" stroke="#666" stroke-dasharray="2,2"/>
+  <text x="18" y="146" font-size="8.5">interpolate values → hits peak</text>
+ </g>
+</svg>
+<div><p><b>Reading slide 11</b> (curve = the TF: optical property vs data value):</p>
+<ul><li><b>Pre:</b> look up the TF at the two grid values (both low on the curve), then interpolate <b>vertically between those two optical values</b> (orange arrow). The result stays low and <b>misses the peak</b> of the TF in between.</li>
+<li><b>Post:</b> interpolate the <b>data value</b> first (horizontal orange arrow). The in-between value sits <b>right under the peak</b>, so the TF lookup gives the correct high value.</li></ul></div>
+</div>
+<p><b>Slides 25–26, quality:</b> same TF, same resolution, same sampling rate. Pre-classification gives a blurry/striped skull and noisy volume; post-classification is sharp and smooth.</p>
+<p><b>Slide 27, the flow diagram</b> (TF = a box: opaque only within a value range; data = a smooth bump):</p>
+<ul>
+<li><b>Analytical solution</b> (TF on the continuous data): <b>two thin bars</b>, where the bump passes through the opaque range while rising and while falling.</li>
+<li><b>Pre-interpolative:</b> discrete data → TF on the few samples (only one sample lands in range; yellow = what is missed) → supersample the <b>colours</b> → one wide triangle: <b>wrong</b>.</li>
+<li><b>Post-interpolative:</b> discrete data → <b>supersample the data values</b> → TF → <b>two bars, close to the analytical answer</b>.</li>
+</ul>
+<div class="idea">🎤 <b>Ma'am's version:</b> the <b>sampling artifacts</b> (regular ring patterns) come from sampling the ray at equal intervals. <i>"In pre-interpolated, you compute the colours and then the colours in between are interpolated using linear interpolation. To reduce the sampling artifacts, you <b>increase the number of samples</b>: interpolate between the samples (oversample), then apply the TF."</i> <i>"Here you are not interpolating colours but interpolating <b>values</b> (trilinear/bilinear), then computing the colours of those new samples."</i> <i>"Post-interpolative gets more samples as opposed to pre-interpolative… because we need sufficient data for reconstruction."</i> <i>"Obviously when you increase the number of samples the <b>memory requirement is much higher</b>; that is the price."</i></div>
+<div class="exam"><b>Pre-interpolative classification</b> applies the transfer function at the grid points first and then interpolates the resulting colours/opacities between them; high-frequency detail of the TF between grid points is lost, giving sampling artifacts. <b>Post-interpolative classification</b> first interpolates (supersamples) the scalar values along the ray, e.g. trilinearly, and then applies the TF to every sample, so more samples of the original data are classified and the result is much closer to the analytical solution, at the cost of more memory/computation. Crux: <b>interpolate values, not colours</b>.</div>
+
+<!-- ========== pre-integration ========== -->
+<h2>4. Pre-integrated classification <span class="sl">RTVG05 slides 28–33 <span class="tag t1">★</span> (one line in class)</span></h2>
+<p><b>Why it's needed (sl. 28):</b> if the TF has a <b>very sharp, thin peak</b> (high-frequency TF), even post-interpolative classification can <b>jump over it</b> between two samples: it finds only one of the two bars (yellow = missed). Pre-integration finds both.</p>
+<ul>
+<li><b>Idea (sl. 29):</b> don't look at single points; look at the whole <b>slab</b> (segment) between two consecutive samples: front value <span class="m">s<sub>f</sub></span>, back value <span class="m">s<sub>b</sub></span>.</li>
+<li><b>Sl. 30–33:</b> assume a <b>constant sampling distance d</b>. <b>Pre-integrate all possible combinations (s<sub>f</sub>, s<sub>b</sub>) of the TF</b>, i.e. the colour/opacity of a segment going from s<sub>f</sub> to s<sub>b</sub>, and <b>store the integral in a 2D lookup table</b> indexed by (s<sub>f</sub>, s<sub>b</sub>).</li>
+<li>During rendering: for each segment, just <b>look up the table</b> → captures thin TF peaks <b>without extra samples</b>.</li>
+</ul>
+<div class="exam">Pre-integrated classification: for each ray segment (slab) between samples s<sub>f</sub> and s<sub>b</sub> (constant distance d), the TF integral is pre-computed for all (s<sub>f</sub>, s<sub>b</sub>) pairs and stored in a 2D lookup table; rendering only looks it up. It captures high-frequency TF features that post-classification misses, without increasing the sampling rate. 🎤 "Pre-compute those and have it as a lookup table… to reduce the number of computations."</div>
+
+<!-- ========== write ========== -->
+<h2>5. What to write by hand <span class="sl">copy this</span></h2>
+<ol>
+<li><b>Image-order</b> = for each pixel {colour}: ray casting, software. <b>Object-order</b> = for each slice {contribution to image}: slicing, GPU (batch image compositing). Same result; 3D slicing repurposed for DVR.</li>
+<li><b>TF:</b> scalar s → emission RGB + absorption α. <b>Classification</b> = the user defines the "look": what's transparent, what colour. Change only the TF to highlight structures (tumour, bone: α = 1 bone, 0 else). Classifies a <b>range</b> of values (vs a single isovalue). Real-time TF update needed; TF editor over the histogram; TF design is a problem in itself (ML now).</li>
+<li><b>Pre-interpolative:</b> TF at grid points → interpolate colours → misses TF detail → artifacts. <b>Post-interpolative:</b> interpolate (supersample) data values → TF on each sample → better, closer to the analytical solution; costs more memory. <b>Interpolate values, not colours.</b> (Draw the slide-11 curve sketch.)</li>
+<li><b>Pre-integrated:</b> slab between s<sub>f</sub>, s<sub>b</sub>, constant d → pre-integrate the TF for all (s<sub>f</sub>, s<sub>b</sub>) → 2D lookup table → catches thin TF peaks that post-classification misses.</li>
+</ol>
+
+<!-- ========== Qs ========== -->
+<h2>6. Likely questions</h2>
+<div class="qa"><div class="q">Q1. Explain pre- and post-interpolative classification with respect to sampling. (3) <span class="tag t3">sample paper A1(a)</span></div>
+<div class="a">The data are known only at grid points, and samples on the ray need interpolation. In pre-interpolative classification the TF is applied at the grid points first and the resulting colours are interpolated; few samples are actually classified, so TF detail between grid points is lost and sampling artifacts appear. In post-interpolative classification the scalar data are interpolated (supersampled) first and the TF is applied to every new sample, so more samples of the data are classified and the result is closer to the analytical solution, at higher memory cost. (Sketch the slide-11 curves.)</div></div>
+<div class="qa"><div class="q">Q2. What is a transfer function and why is it important in DVR? (3)</div>
+<div class="a">It maps scalar values to colour (emission) and opacity (absorption), i.e. it classifies materials visually. It lets the user decide which materials are transparent or coloured (skin transparent, bone opaque) and highlight structures by changing only the TF. It can classify value ranges, unlike an isosurface, and must be updated in real time as the user edits it.</div></div>
+<div class="qa"><div class="q">Q3. Why is pre-integrated classification used? (2)</div>
+<div class="a">High-frequency TFs (thin peaks) can be missed between samples even with post-classification. Pre-integration pre-computes the TF integral for every pair of front/back sample values (s<sub>f</sub>, s<sub>b</sub>) at a fixed distance d and stores it in a 2D lookup table, capturing these features without more samples.</div></div>
+<div class="qa"><div class="q">Q4. Image-order vs object-order volume rendering? (2)</div>
+<div class="a">Image-order loops over pixels (ray casting); object-order loops over slices of the volume and composites each slice onto the image, which suits GPUs' batch image processing.</div></div>
+<div class="foot">DAS732 · RTVG03 (1–9) + RTVG05 (1–11, 25–33) · slides + lecture transcript (5 Nov)</div>
+</body></html>
