@@ -1,0 +1,142 @@
+{
+  "engine": "kokoro",
+  "lang": "en-us",
+  "speed": 1.0,
+  "music": true,
+  "handle": "@moneytech.explained",
+  "voice": "am_michael",
+  "title": "How ChatGPT actually works",
+  "footnote": "Simplified explanation. Token numbers are illustrative.",
+  "scenes": [
+    {
+      "headline": "ChatGPT doesn't look things up",
+      "visual": "emoji",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "🤖",
+            "label": "So what does it do?"
+          }
+        ]
+      },
+      "text": "ChatGPT doesn't search for answers like Google. So how does it reply? Here's the simple version."
+    },
+    {
+      "headline": "Step 1: tokens",
+      "visual": "tokens",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "tokens": [
+          "How",
+          " do",
+          " air",
+          "planes",
+          " fly",
+          "?"
+        ],
+        "ids": [
+          4438,
+          656,
+          3805,
+          79359,
+          11722,
+          30
+        ],
+        "caption": "every token becomes a number"
+      },
+      "text": "First, it chops your message into small pieces called tokens. Each token becomes a number the model can work with."
+    },
+    {
+      "headline": "Step 2: predict the next word",
+      "visual": "probs",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "prompt": "The sky is",
+        "fill_at": 4.5,
+        "options": [
+          [
+            "blue",
+            72
+          ],
+          [
+            "clear",
+            11
+          ],
+          [
+            "dark",
+            6
+          ],
+          [
+            "falling",
+            1
+          ]
+        ]
+      },
+      "text": "Then it predicts which token is most likely to come next. It picks one, adds it, and repeats, one piece at a time, until the answer is done."
+    },
+    {
+      "headline": "Learned from huge amounts of text",
+      "visual": "emoji",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "📚",
+            "label": "books"
+          },
+          {
+            "emoji": "🌐",
+            "label": "websites"
+          },
+          {
+            "emoji": "💻",
+            "label": "code"
+          }
+        ]
+      },
+      "text": "It learned these patterns by training on a massive amount of text, like books, websites and code."
+    },
+    {
+      "headline": "Confident ≠ correct",
+      "visual": "emoji",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "⚠️",
+            "label": "always double-check facts"
+          }
+        ]
+      },
+      "text": "That's why it can sound very confident and still be wrong. It's predicting likely words, not checking facts. So always double check important answers."
+    },
+    {
+      "headline": "Money & tech, made simple",
+      "visual": "cta",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "sub": "Follow for more explained simply"
+      },
+      "text": "Follow for more tech, explained simply."
+    }
+  ]
+}

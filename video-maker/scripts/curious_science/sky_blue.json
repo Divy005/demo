@@ -3,50 +3,74 @@
   "voice": "af_heart",
   "speed": 1.0,
   "lang": "en-us",
-  "handle": "@yourchannel",
+  "handle": "@curious.science",
   "music": true,
   "scenes": [
     {
       "headline": "Why is the sky BLUE?",
       "text": "Why is the sky blue, and not purple? The answer is surprisingly cool.",
       "visual": "question",
-      "bg": ["#1e3c72", "#2a5298"]
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ]
     },
     {
       "headline": "Sunlight = ALL colors",
       "text": "Sunlight looks white, but it is actually every color of the rainbow mixed together.",
       "visual": "spectrum",
-      "bg": ["#141e30", "#243b55"]
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ]
     },
     {
       "headline": "It hits tiny air molecules",
       "text": "When sunlight enters our atmosphere, it crashes into tiny molecules of nitrogen and oxygen.",
       "visual": "particles",
-      "bg": ["#0f2027", "#2c5364"]
+      "bg": [
+        "#0f2027",
+        "#2c5364"
+      ]
     },
     {
       "headline": "Rayleigh scattering",
       "text": "Blue light travels in short, choppy waves, so it gets scattered all across the sky. Red light has long waves, and passes straight through.",
       "visual": "waves",
-      "bg": ["#0b1d3a", "#1c4e80"]
+      "bg": [
+        "#0b1d3a",
+        "#1c4e80"
+      ]
     },
     {
       "headline": "So why not purple?",
       "text": "Violet scatters even more, but our eyes are much more sensitive to blue. So the sky looks blue to us.",
       "visual": "eye",
-      "bg": ["#232526", "#414345"]
+      "bg": [
+        "#232526",
+        "#414345"
+      ]
     },
     {
       "headline": "And sunsets?",
       "text": "At sunset, light travels through much more air. The blue gets scattered away, and only the reds and oranges reach your eyes.",
       "visual": "sunset",
-      "bg": ["#2b1055", "#ff7e5f"]
+      "bg": [
+        "#2b1055",
+        "#ff7e5f"
+      ]
     },
     {
       "headline": "Learn something new daily",
       "text": "Follow for one amazing science fact every day!",
       "visual": "cta",
-      "bg": ["#1e3c72", "#2a5298"]
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ]
     }
-  ]
+  ],
+  "character": {
+    "color": "#ffb703"
+  }
 }

@@ -15,12 +15,20 @@ Turns a short JSON script into a vertical 1080×1920 MP4 with:
 ```
 Needs Python 3.9+ and ffmpeg.
 
+## Channels
+| Channel | Folder | Style |
+|---|---|---|
+| **Money & Tech, explained visually** | `scripts/money_tech/` | charts and diagrams, male voice (`am_michael`), no host |
+| **Curious Science** | `scripts/curious_science/` | fun visuals, female voice (`af_heart`), yellow cartoon host |
+
+Change each script's `handle` to your real @name.
+
 ## Make a video
 ```bash
-python make_video.py scripts/sky_blue.json            # English, Kokoro voice
-python make_video.py scripts/sky_blue_gujarati.json   # Gujarati + English, Edge voice, cartoon host
+python make_video.py scripts/money_tech/compound_interest.json -o output/money_tech/compound_interest.mp4
 ```
-Output: `output/sky_blue.mp4` (~2 minutes for a 40 s video on a normal laptop CPU).
+About 2 minutes per 45 s video on a normal laptop CPU. (`scripts/sky_blue_gujarati.json` is an experiment
+with the Gujarati Edge voice.)
 
 ## Write your own script
 Copy `scripts/sky_blue.json` and edit it:
@@ -37,10 +45,24 @@ Copy `scripts/sky_blue.json` and edit it:
 | `handle` | your @channel name shown at the bottom |
 | `scenes[].headline` | big title at the top of the scene |
 | `scenes[].text` | what the voice says; also becomes the captions |
-| `scenes[].visual` | animation: `question`, `spectrum`, `particles`, `waves`, `eye`, `sunset`, `cta` |
+| `scenes[].visual` | animation name, see below |
+| `scenes[].params` | settings for that animation |
+| `footnote` | small disclaimer line (whole video, or per scene) |
 | `scenes[].bg` | two hex colors for the background gradient |
 
-New topics usually need new visuals: add a `v_<name>(L, lt, dur)` function in
+### Visuals
+Reusable (configured with `params`; see the scripts for examples):
+- `emoji`: 1–3 big emoji with labels, optional `"vs": true`
+- `bars`: animated bar chart, counts up values; bars over `max` run off the chart
+- `curve`: compound-growth chart (money put in vs total)
+- `bigtext`: lines of big text popping in
+- `tokens`, `probs`: how AI splits text and predicts the next word
+- `orbit`, `calendar`, `tides`, `night`, `tilt`: space and science
+- `cta`: follow button (`button`, `sub` text)
+
+Topic-specific: `question`, `spectrum`, `particles`, `waves`, `eye`, `sunset`.
+
+New topics sometimes need new visuals: add a `v_<name>(L, lt, dur)` function in
 `make_video.py` and register it in `VISUALS`.
 
 ## Gujarati + English (Gujlish)

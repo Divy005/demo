@@ -45,7 +45,7 @@ def is_guj(text):
 
 
 def font(size, guj=False):
-    size = int(size)
+    size = max(1, int(size))
     key = (size, guj)
     if key not in _font_cache:
         path = GUJ_FONT_PATH if guj and os.path.exists(GUJ_FONT_PATH) else FONT_PATH
@@ -292,7 +292,7 @@ def wave_points(x0, y0, ang, length, wl, amp, phase):
     return pts
 
 
-def v_question(L, lt, dur):
+def v_question(L, lt, dur, p=None):
     p = ease(lt / 0.6)
     pulse = 1 + 0.04 * math.sin(lt * 4)
     L.circle(540, 480, 330 * p * pulse, fill=(255, 255, 255, 35))
@@ -304,7 +304,7 @@ def v_question(L, lt, dur):
         L.circle(540 + 400 * p * math.cos(a), 480 + 400 * p * math.sin(a), 26, fill=c + (255,))
 
 
-def v_spectrum(L, lt, dur):
+def v_spectrum(L, lt, dur, p=None):
     p1, p2 = ease(lt / 0.9), ease((lt - 0.9) / 1.2)
     sx, sy, ex, ey = 20, 600, 470, 500
     L.line([(sx, sy), (sx + (ex - sx) * p1, sy + (ey - sy) * p1)], (255, 255, 255, 255), 22)
@@ -316,7 +316,7 @@ def v_spectrum(L, lt, dur):
     L.text(540, 820, "white light", 56, (255, 255, 255), 3)
 
 
-def v_particles(L, lt, dur):
+def v_particles(L, lt, dur, p=None):
     rnd = random.Random(7)
     cx, cy, R, A = 580, 560, 190, 360
     L.circle(cx, cy, A * ease(lt / 0.5), fill=(110, 170, 255, 60))
@@ -337,7 +337,7 @@ def v_particles(L, lt, dur):
     L.text(cx, 960, "atmosphere", 48, (200, 225, 255), 3)
 
 
-def v_waves(L, lt, dur):
+def v_waves(L, lt, dur, p=None):
     cx, cy = 540, 480
     L.line([(0, cy), (cx - 50, cy)], (255, 255, 255, 255), 10)
     p = ease(lt / 1.2)
@@ -353,7 +353,7 @@ def v_waves(L, lt, dur):
     L.text(540, 900, "red: long waves → pass through", 46, (255, 120, 110), 3)
 
 
-def v_eye(L, lt, dur):
+def v_eye(L, lt, dur, p=None):
     p = ease(lt / 0.6)
     cx, cy, hw, hh = 540, 400, 320, 190 * p
     up = [(cx - hw + 2 * hw * u / 40, cy - hh * math.sin(math.pi * u / 40)) for u in range(41)]
@@ -379,7 +379,7 @@ def v_eye(L, lt, dur):
         L.text(x0 + 6.5 * bw, y + 95, "violet", 38, (200, 180, 230), 2)
 
 
-def v_sunset(L, lt, dur):
+def v_sunset(L, lt, dur, p=None):
     k = clamp(lt / max(dur, 1))
     sy = 420 + 330 * k
     L.circle(540, sy, 230, fill=(255, 170, 80, 60))
@@ -395,17 +395,318 @@ def v_sunset(L, lt, dur):
     L.text(540, 120, "longer path through air", 48, (255, 255, 255), 3)
 
 
-def v_cta(L, lt, dur):
-    p = ease(lt / 0.5)
-    s = p * (1 + 0.05 * math.sin(lt * 6))
+def v_cta(L, lt, dur, p=None):
+    k = ease(lt / 0.5)
+    s = k * (1 + 0.05 * math.sin(lt * 6))
     bw, bh = 300 * s, 95 * s
     L.rrect([540 - bw, 450 - bh, 540 + bw, 450 + bh], int(50 * s), (230, 40, 70, 255))
-    if p > 0.5:
-        L.text(540, 450, "FOLLOW", 100 * s, (255, 255, 255))
-        L.text(540, 720, "1 science fact every day", 54, (255, 255, 255), 3)
+    if k > 0.5:
+        L.text(540, 450, (p or {}).get("button", "FOLLOW"), 100 * s, (255, 255, 255))
+        L.text(540, 720, (p or {}).get("sub", "1 science fact every day"), 54, (255, 255, 255), 3)
     for i, c in enumerate(RAINBOW):
         a = -lt * 0.8 + i * 2 * math.pi / 7
-        L.circle(540 + 400 * math.cos(a), 450 + 190 * math.sin(a), 16 * p, fill=c + (255,))
+        L.circle(540 + 400 * math.cos(a), 450 + 190 * math.sin(a), 16 * k, fill=c + (255,))
+
+
+# --------------------------------------------------------------------------- reusable, parametrized visuals
+# Each takes (L, lt, dur, p): p = the scene's "params" dict from the script JSON.
+
+EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+               "/System/Library/Fonts/Apple Color Emoji.ttc", "C:/Windows/Fonts/seguiemj.ttf"]
+EMOJI_FONT = next((f for f in EMOJI_FONTS if os.path.exists(f)), None)
+_emoji_cache = {}
+
+
+def emoji_img(ch):
+    if ch not in _emoji_cache:
+        im = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+        if EMOJI_FONT:
+            size = 109 if "Noto" in EMOJI_FONT else 160
+            ImageDraw.Draw(im).text((110, 110), ch, font=ImageFont.truetype(EMOJI_FONT, size),
+                                    embedded_color=True, anchor="mm")
+        bb = im.getbbox()
+        _emoji_cache[ch] = im.crop(bb) if bb else im
+    return _emoji_cache[ch]
+
+
+def put_emoji(L, ch, x, y, size):
+    """Paste an emoji centered at (x, y), `size` px tall/wide (1x coordinates)."""
+    if size < 2:
+        return
+    im = emoji_img(ch)
+    s = 2 * size / max(im.size)
+    im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+    L.img.alpha_composite(im, (max(0, int(2 * x - im.width / 2)), max(0, int(2 * y - im.height / 2))))
+
+
+def ease_back(x):
+    x = clamp(x)
+    c1 = 1.70158
+    return 1 + (c1 + 1) * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def text_left(L, x, y, txt, size, fill, stroke=3):
+    L.d.text((2 * x, 2 * y), txt, font=wfont(txt, size * 2), fill=fill, anchor="lm",
+             stroke_width=stroke * 2, stroke_fill=(0, 0, 0))
+
+
+def v_emoji(L, lt, dur, p):
+    """1-3 big emoji with labels, e.g. {"items": [{"emoji": "👩", "label": "Alex"}], "vs": true}."""
+    items = p.get("items", [])
+    n = max(1, len(items))
+    size = {1: 300, 2: 230}.get(n, 180)
+    xs = [540] if n == 1 else [540 + (i - (n - 1) / 2) * (900 / n) for i in range(n)]
+    for i, it in enumerate(items):
+        k = ease_back((lt - 0.25 * i) / 0.5)
+        bob = 10 * math.sin(lt * 2.5 + i)
+        put_emoji(L, it["emoji"], xs[i], 430 + bob, size * k)
+        if it.get("label") and k > 0.5:
+            L.text(xs[i], 430 + size / 2 + 80, it["label"], 54, hex_rgb(it.get("color", "#ffffff")), 3)
+        if it.get("sub") and k > 0.5:
+            L.text(xs[i], 430 + size / 2 + 150, it["sub"], 40, (220, 220, 230), 2)
+    if p.get("vs") and n == 2 and lt > 0.5:
+        L.text(540, 430, "VS", 90 * ease_back((lt - 0.5) / 0.4), (255, 214, 10), 5)
+
+
+def fmt_num(v, decimals=0):
+    return f"{v:,.{decimals}f}"
+
+
+def v_bars(L, lt, dur, p):
+    """Animated horizontal bars. {"items": [{"label", "value", "color", "display", "sub"}], "max", "prefix"}"""
+    items = p.get("items", [])
+    vmax = p.get("max") or max(it["value"] for it in items)
+    n = len(items)
+    gap = min(300, 860 / n)
+    y0 = 500 - gap * (n - 1) / 2
+    stagger = p.get("stagger", 0.9)
+    x0, full = 80, 900
+    for i, it in enumerate(items):
+        y = y0 + i * gap
+        g = ease((lt - 0.3 - i * stagger) / p.get("grow", 1.4))
+        if g <= 0:
+            continue
+        col = hex_rgb(it.get("color", "#ffd60a"))
+        text_left(L, x0, y - 62, it["label"], 46, (255, 255, 255))
+        frac = it["value"] / vmax
+        w = full * min(frac, 1.0) * g
+        L.rrect([x0, y - 34, x0 + max(w, 36), y + 34], 34, col + (255,))
+        if frac > 1 and g > 0.95:
+            # bar runs off the chart: flashing arrow
+            a = int(155 + 100 * math.sin(lt * 8))
+            L.poly([(x0 + full + 20, y - 40), (x0 + full + 70, y), (x0 + full + 20, y + 40)], fill=(255, 255, 255, a))
+        if it.get("display"):
+            txt = it["display"] if g > 0.9 else ""
+        else:
+            txt = p.get("prefix", "") + fmt_num(it["value"] * g, p.get("decimals", 0)) + p.get("suffix", "")
+        if txt:
+            if w > 420:
+                L.d.text((2 * (x0 + w - 24), 2 * y), txt, font=wfont(txt, 92), fill=(20, 20, 30), anchor="rm")
+            else:
+                text_left(L, x0 + max(w, 36) + 22, y, txt, 46, (255, 255, 255))
+        if it.get("sub"):
+            text_left(L, x0, y + 66, it["sub"], 36, (210, 215, 225), 2)
+
+
+def v_curve(L, lt, dur, p):
+    """Compound growth: money invested (straight line) vs total value (curve)."""
+    monthly, rate, years = p.get("monthly", 200), p.get("rate", 0.08), p.get("years", 40)
+    r = rate / 12
+    tot, inv, pts_t, pts_i = 0.0, 0.0, [(0, 0)], [(0, 0)]
+    for m in range(1, years * 12 + 1):
+        tot = tot * (1 + r) + monthly
+        inv += monthly
+        if m % 6 == 0:
+            pts_t.append((m / 12, tot))
+            pts_i.append((m / 12, inv))
+    ymax = tot * 1.05
+    X0, X1, Y0, Y1 = 120, 980, 820, 120
+    sx = lambda yr: X0 + (X1 - X0) * yr / years
+    sy = lambda v: Y0 - (Y0 - Y1) * v / ymax
+    L.line([(X0, Y1 - 20), (X0, Y0), (X1 + 20, Y0)], (255, 255, 255, 160), 4)
+    for yr in range(0, years + 1, 10):
+        L.text(sx(yr), Y0 + 40, f"{yr}y", 32, (200, 205, 215))
+    k = ease((lt - 0.3) / max(1.0, dur * 0.6))
+    cnt = max(2, int(len(pts_t) * k))
+    t_xy = [(sx(a), sy(b)) for a, b in pts_t[:cnt]]
+    i_xy = [(sx(a), sy(b)) for a, b in pts_i[:cnt]]
+    L.poly(t_xy + [(t_xy[-1][0], Y0), (X0, Y0)], fill=(255, 196, 0, 60))
+    L.line(i_xy, (170, 180, 200, 255), 7)
+    L.line(t_xy, (255, 196, 0, 255), 9)
+    ex, ey = t_xy[-1]
+    L.circle(ex, ey, 14, fill=(255, 255, 255, 255))
+    if k > 0.98:
+        L.text(sx(years) - 170, sy(pts_t[-1][1]) - 50, "$" + fmt_num(pts_t[-1][1] / 1000) + "K total", 46, (255, 214, 10), 3)
+        L.text(sx(years) - 170, sy(pts_i[-1][1]) + 55, "$" + fmt_num(pts_i[-1][1] / 1000) + "K put in", 40, (200, 205, 220), 3)
+
+
+TOKEN_COLORS = [(255, 107, 107), (255, 179, 71), (255, 214, 10), (88, 214, 141), (77, 171, 247), (151, 117, 250),
+                (240, 101, 149)]
+
+
+def v_tokens(L, lt, dur, p):
+    """Splits a sentence into colored token boxes. {"tokens": ["How", " do", ...], "ids": [...]}"""
+    toks = p.get("tokens", [])
+    ids = p.get("ids", [])
+    size = 60
+    k = ease((lt - 0.8) / 0.8)               # 0 = joined sentence, 1 = split apart
+    pad, gap = 18 * k, 26 * k
+    widths = [wfont(t, size).getlength(t.replace(" ", "")) + 2 * pad for t in toks]
+    rows, cur, cw = [], [], 0
+    for i, w in enumerate(widths):
+        if cur and cw + w + gap > 960:
+            rows.append(cur)
+            cur, cw = [], 0
+        cur.append(i)
+        cw += w + gap
+    rows.append(cur)
+    for ri, row in enumerate(rows):
+        rw = sum(widths[i] for i in row) + gap * (len(row) - 1)
+        x = 540 - rw / 2
+        y = 380 + ri * 190 - (len(rows) - 1) * 95
+        for i in row:
+            col = TOKEN_COLORS[i % len(TOKEN_COLORS)]
+            if k > 0:
+                L.rrect([x, y - 50, x + widths[i], y + 50], 18, col + (int(255 * k),))
+            L.text(x + widths[i] / 2, y, toks[i].replace(" ", ""), size,
+                   (20, 20, 30) if k > 0.5 else (255, 255, 255), 0 if k > 0.5 else 3)
+            if i < len(ids) and k > 0.9:
+                L.text(x + widths[i] / 2, y + 85, str(ids[i]), 34, (200, 205, 220), 2)
+            x += widths[i] + gap
+    if lt > 1.8 and p.get("caption"):
+        L.text(540, 850, p["caption"], 44, (220, 225, 235), 3)
+
+
+def v_probs(L, lt, dur, p):
+    """Next-word prediction: prompt with a blank and probability bars."""
+    prompt, opts = p.get("prompt", ""), p.get("options", [])
+    fill = lt > p.get("fill_at", 3.0)
+    word = opts[0][0] if fill else "____"
+    L.rrect([70, 70, 1010, 230], 30, (255, 255, 255, 235))
+    full = prompt + " " + word
+    L.d.text((2 * 120, 2 * 150), prompt + " ", font=wfont(prompt, 120), fill=(30, 30, 40), anchor="lm")
+    px = 120 + wfont(prompt, 60).getlength(prompt + " ")
+    L.d.text((2 * px, 2 * 150), word, font=font(120), fill=(20, 160, 90) if fill else (150, 150, 160), anchor="lm")
+    for i, (w, pct) in enumerate(opts):
+        y = 360 + i * 140
+        g = ease((lt - 0.4 - i * 0.25) / 0.9)
+        if g <= 0:
+            continue
+        col = (60, 200, 120) if i == 0 else (90, 120, 170)
+        text_left(L, 90, y, w, 52, (255, 255, 255))
+        bw = 560 * pct / 100 * g
+        L.rrect([330, y - 36, 330 + max(bw, 30), y + 36], 30, col + (255,))
+        text_left(L, 330 + max(bw, 30) + 20, y, f"{int(pct * g)}%", 46, (255, 255, 255))
+
+
+def v_tides(L, lt, dur, p):
+    k = ease((lt - 1.0) / 1.8)
+    cx, cy, R = 420, 480, 170
+    A = 120 * (1 - 0.67 * k)
+    L.d.ellipse([2 * (cx - R - A), 2 * (cy - R - 14), 2 * (cx + R + A), 2 * (cy + R + 14)], fill=(70, 150, 255, 150))
+    L.circle(cx, cy, R, fill=(30, 100, 200, 255))
+    L.circle(cx - 50, cy - 40, 70, fill=(60, 160, 100, 255))
+    L.circle(cx + 70, cy + 60, 50, fill=(60, 160, 100, 255))
+    a = int(255 * (1 - k))
+    if a > 5:
+        L.circle(900, cy, 62, fill=(225, 225, 230, a))
+        L.circle(880, cy - 15, 12, fill=(190, 190, 200, a))
+        L.circle(915, cy + 20, 9, fill=(190, 190, 200, a))
+        L.text(900, cy + 110, "Moon", 44, (255, 255, 255, a), 2)
+    L.text(540, 880, "tides: 100%" if k < 0.5 else "tides: ~33%", 52, (150, 200, 255), 3)
+
+
+def v_night(L, lt, dur, p):
+    rnd = random.Random(3)
+    for i in range(70):
+        x, y = rnd.uniform(20, 1060), rnd.uniform(20, 620)
+        tw = 0.5 + 0.5 * math.sin(lt * 3 + i)
+        L.circle(x, y, 2 + 3 * tw, fill=(255, 255, 255, int(120 + 135 * tw)))
+    k = ease((lt - 0.8) / 1.2)
+    a = int(255 * (1 - k))
+    if a > 5:
+        L.circle(780, 220, 150, fill=(255, 255, 220, a // 6))
+        L.circle(780, 220, 90, fill=(250, 245, 220, a))
+    L.poly([(0, 1000), (0, 760), (200, 700), (420, 760), (650, 690), (880, 750), (1080, 700), (1080, 1000)],
+           fill=(15, 15, 30, 255))
+    put_emoji(L, "🦉", 260, 640, 150)
+    put_emoji(L, "🐢", 820, 770, 110)
+
+
+def v_tilt(L, lt, dur, p):
+    cx, cy, R = 540, 470, 210
+    amp = 20 * ease((lt - 1.2) / 2.0)
+    th = 23.4 + amp * math.sin((lt - 1.2) * 2.2)
+    a = math.radians(th)
+    dx, dy = math.sin(a), -math.cos(a)
+    L.line([(cx - dx * 330, cy - dy * 330), (cx + dx * 330, cy + dy * 330)], (255, 255, 255, 220), 6)
+    L.circle(cx, cy, R, fill=(30, 100, 200, 255))
+    L.circle(cx - 60, cy - 30, 80, fill=(60, 160, 100, 255))
+    L.circle(cx + 80, cy + 70, 60, fill=(60, 160, 100, 255))
+    L.circle(cx + dx * (R - 25), cy + dy * (R - 25), 45, fill=(240, 248, 255, 255))
+    L.circle(cx - dx * (R - 25), cy - dy * (R - 25), 45, fill=(240, 248, 255, 255))
+    put_emoji(L, "☀️", 110, 110, 150)
+    L.text(540, 870, f"tilt: {th:.0f}°", 64, (255, 214, 10) if amp > 3 else (255, 255, 255), 4)
+
+
+def v_orbit(L, lt, dur, p):
+    cx, cy, rx, ry = 540, 470, 420, 270
+    for i in range(0, 72):
+        if i % 2 == 0:
+            a0, a1 = 2 * math.pi * i / 72, 2 * math.pi * (i + 1) / 72
+            L.line([(cx + rx * math.cos(a0), cy + ry * math.sin(a0)), (cx + rx * math.cos(a1), cy + ry * math.sin(a1))],
+                   (255, 255, 255, 120), 4)
+    put_emoji(L, "☀️", cx, cy, 170)
+    loop, extra = 4.0, math.radians(30)
+    t0 = 0.4
+    start = -math.pi / 2
+    if lt < t0:
+        ang = start
+    elif lt < t0 + loop:
+        ang = start + 2 * math.pi * (lt - t0) / loop
+    else:
+        ang = start + 2 * math.pi + extra * ease((lt - t0 - loop) / 0.8)
+    if lt > t0 + loop:
+        pts = [(cx + rx * math.cos(start + e), cy + ry * math.sin(start + e))
+               for e in [extra * ease((lt - t0 - loop) / 0.8) * j / 20 for j in range(21)]]
+        L.line(pts, (255, 90, 90, 255), 12)
+        L.text(cx + 330, cy - ry - 40, p.get("extra_label", "+6 hours"), 50, (255, 120, 120), 3)
+    L.line([(cx, cy - ry - 35), (cx, cy - ry + 35)], (255, 255, 255, 255), 5)
+    put_emoji(L, "🌍", cx + rx * math.cos(ang), cy + ry * math.sin(ang), 90)
+    L.text(540, 880, p.get("label", "1 orbit = 365.25 days"), 54, (255, 255, 255), 3)
+
+
+def v_calendar(L, lt, dur, p):
+    x0, y0, cs = 130, 60, 117
+    L.rrect([x0 - 10, y0, x0 + 7 * cs + 10, y0 + 110 + 5 * cs + 20], 30, (255, 255, 255, 245))
+    L.rrect([x0 - 10, y0, x0 + 7 * cs + 10, y0 + 110], 30, (230, 57, 70, 255))
+    L.text(540, y0 + 55, p.get("month", "FEBRUARY"), 62, (255, 255, 255))
+    for dnum in range(1, 30):
+        r, c = divmod(dnum - 1, 7)
+        x, y = x0 + c * cs + cs / 2, y0 + 110 + r * cs + cs / 2 + 10
+        if dnum == 29:
+            k = ease_back((lt - p.get("pop_at", 1.5)) / 0.6)
+            if k <= 0:
+                continue
+            L.circle(x, y, 52 * k, fill=(255, 196, 0, 255))
+            L.text(x, y, "29", 54 * k, (30, 30, 40))
+        else:
+            L.text(x, y, str(dnum), 46, (60, 60, 75))
+
+
+def v_bigtext(L, lt, dur, p):
+    """Lines of big text popping in one after another. {"lines": [{"text", "color", "size"}]}"""
+    lines = p.get("lines", [])
+    n = len(lines)
+    gap = p.get("gap", 170)
+    for i, ln in enumerate(lines):
+        k = ease_back((lt - 0.3 - i * p.get("stagger", 0.8)) / 0.5)
+        if k <= 0:
+            continue
+        y = 480 - gap * (n - 1) / 2 + i * gap
+        size = ln.get("size", 90)
+        size = min(size, size * 960 / max(1, text_width(ln["text"], size)))   # shrink to fit
+        L.text(540, y, ln["text"], size * k, hex_rgb(ln.get("color", "#ffffff")), 5)
 
 
 # --------------------------------------------------------------------------- character host
@@ -479,10 +780,12 @@ def draw_character(t, amp, cfg):
 
 
 # visuals that fill the full width (kept full size when a character host is shown)
-FULL_BLEED = {"sunset"}
+FULL_BLEED = {"sunset", "night"}
 
 VISUALS = {"question": v_question, "spectrum": v_spectrum, "particles": v_particles, "waves": v_waves,
-           "eye": v_eye, "sunset": v_sunset, "cta": v_cta}
+           "eye": v_eye, "sunset": v_sunset, "cta": v_cta, "emoji": v_emoji, "bars": v_bars, "curve": v_curve,
+           "tokens": v_tokens, "probs": v_probs, "tides": v_tides, "night": v_night, "tilt": v_tilt,
+           "orbit": v_orbit, "calendar": v_calendar, "bigtext": v_bigtext}
 
 
 def gradient(top, bot):
@@ -528,7 +831,7 @@ def render(cfg, scenes, chunks, total, audio_path, out_path, mouth=None):
             frame = Image.blend(bgs[si - 1], frame, lt / 0.35)
 
         L = Layer()
-        VISUALS[sc["visual"]](L, lt, sc["end"] - sc["start"])
+        VISUALS[sc["visual"]](L, lt, sc["end"] - sc["start"], sc.get("params", {}))
         ill = L.done()
         if char_cfg is not None:
             if sc["visual"] in FULL_BLEED:
@@ -581,6 +884,11 @@ def render(cfg, scenes, chunks, total, audio_path, out_path, mouth=None):
                            fill=(255, 214, 10, 255) if active else (255, 255, 255, 255),
                            stroke_width=9, stroke_fill=(0, 0, 0, 255))
                     x += widths[i] + gap
+        note = sc.get("footnote", cfg.get("footnote"))
+        if note:
+            nl = wrap(note, 28, 1000)
+            for i, ln in enumerate(nl):
+                d.text((W / 2, 1790 - (len(nl) - 1 - i) * 34), ln, font=font(28), anchor="mm", fill=(255, 255, 255, 140))
         if handle:
             d.text((W / 2, 1840), handle, font=font(40), anchor="mm", fill=(255, 255, 255, 150))
         frame = Image.alpha_composite(frame.convert("RGBA"), ov).convert("RGB")

@@ -1,0 +1,91 @@
+{
+  "engine": "kokoro",
+  "lang": "en-us",
+  "speed": 1.0,
+  "music": true,
+  "handle": "@curious.science",
+  "character": {
+    "color": "#ffb703"
+  },
+  "voice": "af_heart",
+  "title": "What if the Moon disappeared?",
+  "scenes": [
+    {
+      "headline": "What if the Moon vanished?",
+      "visual": "emoji",
+      "bg": [
+        "#0b0c2a",
+        "#1c1f4a"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "🌕",
+            "label": "gone?"
+          }
+        ]
+      },
+      "text": "What would happen if the Moon suddenly disappeared tonight? Here are three big changes."
+    },
+    {
+      "headline": "1. Tides shrink",
+      "visual": "tides",
+      "bg": [
+        "#0b1d3a",
+        "#1c4e80"
+      ],
+      "text": "First, the tides. The Moon's gravity pulls the oceans. Without it, only the Sun would cause tides, and they'd shrink to about a third of their size."
+    },
+    {
+      "headline": "2. Much darker nights",
+      "visual": "night",
+      "bg": [
+        "#05060f",
+        "#151a33"
+      ],
+      "text": "Second, nights would get much darker. Many animals use moonlight to hunt, navigate, or time their breeding. They'd be thrown off."
+    },
+    {
+      "headline": "3. A wobbly Earth",
+      "visual": "tilt",
+      "bg": [
+        "#0b0c2a",
+        "#1c1f4a"
+      ],
+      "text": "And third, over millions of years, Earth's tilt could wobble much more. That could mean far bigger swings in climate."
+    },
+    {
+      "headline": "Our quiet bodyguard",
+      "visual": "emoji",
+      "bg": [
+        "#0b0c2a",
+        "#1c1f4a"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "🌍",
+            "label": "Earth"
+          },
+          {
+            "emoji": "🌙",
+            "label": "Moon"
+          }
+        ]
+      },
+      "text": "So the Moon isn't just pretty. It helps keep our planet steady."
+    },
+    {
+      "headline": "Stay curious!",
+      "visual": "cta",
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ],
+      "params": {
+        "sub": "1 science fact every day"
+      },
+      "text": "Follow for one amazing science fact every day!"
+    }
+  ]
+}
