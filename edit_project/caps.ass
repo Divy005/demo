@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Montserrat Black,140,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,9,5,5,40,40,40,1
+Style: Kick,Poppins ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,6,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:02.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,330)\frz-2\fs118\1c&H0000D7FF&}JAGGERY vs SUGAR
+Dialogue: 1,0:00:02.70,0:00:05.00,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz2\fs150\1c&H0000D7FF&}HEALTHY?
+Dialogue: 0,0:00:02.70,0:00:05.00,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1425)\frz2\move(540,1455,540,1425,0,160)}JAGGERY =
+Dialogue: 1,0:00:08.60,0:00:10.80,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs104\1c&H003C3CFF&}BLOOD SUGAR SPIKE
+Dialogue: 1,0:00:14.90,0:00:16.40,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz3\fs140\1c&H0000D7FF&}CALORIES
+Dialogue: 0,0:00:14.90,0:00:16.40,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1430)\frz3\move(540,1460,540,1430,0,160)}LET'S COMPARE
+Dialogue: 1,0:00:18.20,0:00:20.10,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz3\fs150\1c&H0000D7FF&}383 KCAL
+Dialogue: 0,0:00:18.20,0:00:20.10,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1425)\frz3\move(540,1455,540,1425,0,160)}100g JAGGERY
+Dialogue: 1,0:00:22.10,0:00:23.90,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-2\fs150\1c&H00FFFFFF&}400 KCAL
+Dialogue: 0,0:00:22.10,0:00:23.90,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1425)\frz-2\move(540,1455,540,1425,0,160)}100g SUGAR
+Dialogue: 1,0:00:25.90,0:00:27.30,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs124\1c&H003C3CFF&}NO DIFFERENCE
+Dialogue: 1,0:00:28.85,0:00:30.40,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs150\1c&H0000D7FF&}GI INDEX
+Dialogue: 1,0:00:37.70,0:00:39.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs150\1c&H0000D7FF&}2 HOURS
+Dialogue: 0,0:00:37.70,0:00:39.60,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1425)\frz-3\move(540,1455,540,1425,0,160)}WITHIN
+Dialogue: 1,0:00:39.70,0:00:41.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz3\fs130\1c&H003C3CFF&}BLOOD SUGAR
+Dialogue: 1,0:00:46.50,0:00:48.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz2\fs140\1c&H0000D7FF&}GLUCOSE
+Dialogue: 0,0:00:46.50,0:00:48.60,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1430)\frz2\move(540,1460,540,1430,0,160)}REFERENCE =
+Dialogue: 1,0:00:57.90,0:00:59.30,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs190\1c&H0000D7FF&}100
+Dialogue: 0,0:00:57.90,0:00:59.30,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1405)\frz-3\move(540,1435,540,1405,0,160)}GI OF GLUCOSE
+Dialogue: 1,0:01:04.00,0:01:05.90,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,330)\frz-2\fs150\1c&H003C3CFF&}GI ≈ 85
+Dialogue: 0,0:01:04.00,0:01:05.90,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,185)\frz-2\move(540,215,540,185,0,160)}JAGGERY
+Dialogue: 1,0:01:08.10,0:01:10.00,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,330)\frz2\fs150\1c&H0060E060&}GI ≈ 65
+Dialogue: 0,0:01:08.10,0:01:10.00,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,185)\frz2\move(540,215,540,185,0,160)}SUGAR
+Dialogue: 1,0:01:12.80,0:01:15.40,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz2\fs150\1c&H003C3CFF&}25% FASTER
+Dialogue: 0,0:01:12.80,0:01:15.40,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1425)\frz2\move(540,1455,540,1425,0,160)}BLOOD SUGAR RISES
+Dialogue: 1,0:01:20.80,0:01:22.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-2\fs104\1c&H0000D7FF&}MINERALS & IRON
+Dialogue: 0,0:01:20.80,0:01:22.60,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1448)\frz-2\move(540,1478,540,1448,0,160)}"BUT JAGGERY HAS..."
+Dialogue: 1,0:01:23.80,0:01:25.10,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-3\fs130\1c&H0060E060&}YOU'RE RIGHT
+Dialogue: 1,0:01:33.50,0:01:35.00,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1775)\frz2\fs140\1c&H003C3CFF&}VERY LITTLE
+Dialogue: 0,0:01:33.50,0:01:35.00,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1635)\frz2\move(540,1665,540,1635,0,160)}THE AMOUNT IS
+Dialogue: 1,0:01:36.40,0:01:38.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1775)\frz-2\fs140\1c&H0000D7FF&}EAT A LOT
+Dialogue: 0,0:01:36.40,0:01:38.60,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1635)\frz-2\move(540,1665,540,1635,0,160)}YOU'D HAVE TO
+Dialogue: 1,0:01:38.70,0:01:40.90,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1775)\frz-3\fs130\1c&H0000D7FF&}DAILY NEED
+Dialogue: 0,0:01:38.70,0:01:40.90,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1640)\frz-3\move(540,1670,540,1640,0,160)}TO MEET YOUR
+Dialogue: 1,0:01:45.30,0:01:46.60,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz2\fs112\1c&H0060E060&}A LITTLE BETTER
+Dialogue: 0,0:01:45.30,0:01:46.60,Kick,,0,0,0,,{\fad(120,140)\an5\pos(540,1444)\frz2\move(540,1474,540,1444,0,160)}JAGGERY IS
+Dialogue: 1,0:01:50.80,0:01:52.10,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz2\fs104\1c&H003C3CFF&}NOT A HEALTH FOOD
+Dialogue: 1,0:01:52.70,0:01:55.00,Main,,0,0,0,,{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)\an5\pos(540,1570)\frz-2\fs116\1c&H0000D7FF&}JAGGERY = SUGAR
