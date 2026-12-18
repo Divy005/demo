@@ -36,15 +36,42 @@ FONT_CANDIDATES = [
     "C:/Windows/Fonts/arialbd.ttf",
 ]
 FONT_PATH = next((f for f in FONT_CANDIDATES if os.path.exists(f)), None)
+GUJ_FONT_PATH = os.path.join(HERE, "fonts", "NotoSansGujarati-Bold.ttf")
 _font_cache = {}
 
 
-def font(size):
+def is_guj(text):
+    return any("\u0a80" <= c <= "\u0aff" for c in text)
+
+
+def font(size, guj=False):
     size = int(size)
-    if size not in _font_cache:
-        _font_cache[size] = (ImageFont.truetype(FONT_PATH, size) if FONT_PATH
-                             else ImageFont.load_default(size))
-    return _font_cache[size]
+    key = (size, guj)
+    if key not in _font_cache:
+        path = GUJ_FONT_PATH if guj and os.path.exists(GUJ_FONT_PATH) else FONT_PATH
+        _font_cache[key] = ImageFont.truetype(path, size) if path else ImageFont.load_default(size)
+    return _font_cache[key]
+
+
+def wfont(word, size):
+    """Font for one word: Gujarati font for Gujarati script, Latin font otherwise."""
+    return font(size, is_guj(word))
+
+
+def text_width(text, size, gap=None):
+    gap = font(size).getlength(" ") if gap is None else gap
+    ws = text.split()
+    return sum(wfont(w, size).getlength(w) for w in ws) + gap * max(0, len(ws) - 1)
+
+
+def draw_mixed(d, cx, y, text, size, fill, stroke=0, stroke_fill=(0, 0, 0)):
+    """Draw centered text whose words may mix Gujarati and English."""
+    gap = font(size).getlength(" ")
+    x = cx - text_width(text, size, gap) / 2
+    for w in text.split():
+        f = wfont(w, size)
+        d.text((x, y), w, font=f, anchor="lm", fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
+        x += f.getlength(w) + gap
 
 
 def hex_rgb(h):
@@ -64,10 +91,12 @@ def ease(x):
 # --------------------------------------------------------------------------- audio
 
 def trim_silence(a, thr=0.008):
+    """Cut silence at both ends. Returns (audio, seconds cut from the start)."""
     idx = np.where(np.abs(a) > thr)[0]
     if len(idx) == 0:
-        return a
-    return a[max(0, idx[0] - 240): idx[-1] + 480]
+        return a, 0.0
+    s = max(0, idx[0] - 240)
+    return a[s: idx[-1] + 480], s / SR
 
 
 def split_sentences(text):
@@ -99,10 +128,59 @@ def clamp_arr(a):
     return np.clip(a, 0, 1)
 
 
-def build_timeline(cfg):
+def edge_tts_synth(text, voice, rate):
+    """Microsoft Edge online voice (free, no key). Returns audio and per-word timings."""
+    import asyncio
+    import ssl
+    import edge_tts
+    import edge_tts.communicate as cm
+    ca = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None)
+    if ca:
+        cm.SSL_CTX = ssl.create_default_context(cafile=ca)
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+    async def run():
+        c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary", proxy=proxy)
+        mp3, bounds = bytearray(), []
+        async for ch in c.stream():
+            if ch["type"] == "audio":
+                mp3.extend(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                bounds.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+        return bytes(mp3), bounds
+
+    for attempt in range(4):
+        try:
+            mp3, bounds = asyncio.run(run())
+            break
+        except Exception as e:  # network hiccup: retry
+            if attempt == 3:
+                raise
+            print(f"    retrying voice ({e})")
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "-", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         input=mp3, capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).copy(), bounds
+
+
+def make_synth(cfg):
+    engine = cfg.get("engine", "kokoro")
+    voice = cfg.get("voice", "af_heart")
+    if engine == "edge":
+        rate = cfg.get("rate", "+0%")
+        return lambda text: edge_tts_synth(text, voice, rate)
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(MODEL_DIR, "kokoro.onnx"), os.path.join(MODEL_DIR, "voices.bin"))
-    voice, speed, lang = cfg.get("voice", "af_heart"), cfg.get("speed", 1.0), cfg.get("lang", "en-us")
+    speed, lang = cfg.get("speed", 1.0), cfg.get("lang", "en-us")
+
+    def synth(text):
+        audio, sr = k.create(text, voice=voice, speed=speed, lang=lang)
+        assert sr == SR
+        return np.asarray(audio, dtype=np.float32), None
+    return synth
+
+
+def build_timeline(cfg):
+    synth = make_synth(cfg)
 
     pieces, words, scenes = [], [], []
     t = 0.3
@@ -110,19 +188,25 @@ def build_timeline(cfg):
         start = t
         for sent in split_sentences(sc["text"]):
             print(f"  voice: {sent}", flush=True)
-            audio, sr = k.create(sent, voice=voice, speed=speed, lang=lang)
-            assert sr == SR
-            audio = trim_silence(np.asarray(audio, dtype=np.float32))
+            audio, bounds = synth(sent)
+            audio, lead = trim_silence(audio)
             dur = len(audio) / SR
             pieces.append((t, audio))
             ws = sent.split()
-            weights = [len(re.sub(r"\W", "", w)) + 2 + (3 if re.search(r"[,.!?]$", w) else 0) for w in ws]
-            total = sum(weights)
-            acc = t
-            for w, wt in zip(ws, weights):
-                d = dur * wt / total
-                words.append({"text": w, "start": acc, "end": acc + d})
-                acc += d
+            if bounds and len(bounds) == len(ws):
+                # exact word timings from the voice engine
+                for i, (w, (_, b0, b1)) in enumerate(zip(ws, bounds)):
+                    end = bounds[i + 1][1] - lead if i + 1 < len(bounds) else b1 - lead
+                    words.append({"text": w, "start": t + max(0, b0 - lead), "end": t + max(0, end)})
+            else:
+                # estimate: split the sentence duration by word length
+                weights = [len(re.sub(r"\W", "", w)) + 2 + (3 if re.search(r"[,.!?]$", w) else 0) for w in ws]
+                total = sum(weights)
+                acc = t
+                for w, wt in zip(ws, weights):
+                    d = dur * wt / total
+                    words.append({"text": w, "start": acc, "end": acc + d})
+                    acc += d
             words[-1]["sentence_end"] = True
             t += dur + 0.2
         t += 0.3
@@ -135,11 +219,12 @@ def build_timeline(cfg):
         i = int(st * SR)
         voice_track[i:i + len(a)] += a
     voice_track = voice_track[: int(total * SR)]
-    mix = voice_track / (np.max(np.abs(voice_track)) + 1e-9) * 0.9
+    voice_track = voice_track / (np.max(np.abs(voice_track)) + 1e-9) * 0.9
+    mix = voice_track.copy()
     if cfg.get("music", True):
         mix = mix + make_music(total)
     mix = np.clip(mix, -1, 1)
-    return scenes, words, mix, total
+    return scenes, words, mix, total, voice_track
 
 
 def caption_chunks(words, max_words=3):
@@ -187,8 +272,7 @@ class Layer:
         self.d.rounded_rectangle([2 * v for v in box], radius=2 * r, fill=fill)
 
     def text(self, x, y, txt, size, fill, stroke=0, stroke_fill=(0, 0, 0)):
-        self.d.text((2 * x, 2 * y), txt, font=font(size * 2), fill=fill, anchor="mm",
-                    stroke_width=int(stroke * 2), stroke_fill=stroke_fill)
+        draw_mixed(self.d, 2 * x, 2 * y, txt, size * 2, fill, int(stroke * 2), stroke_fill)
 
     def done(self):
         return self.img.reduce(2)
@@ -324,6 +408,79 @@ def v_cta(L, lt, dur):
         L.circle(540 + 400 * math.cos(a), 450 + 190 * math.sin(a), 16 * p, fill=c + (255,))
 
 
+# --------------------------------------------------------------------------- character host
+
+def mouth_envelope(voice, total):
+    """Per-frame loudness 0..1 of the voice, used to open the character's mouth."""
+    n = int(total * FPS)
+    hop = SR // FPS
+    env = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(voice) else 0.0
+                    for i in range(n)])
+    ref = np.percentile(env[env > 0.01], 90) if np.any(env > 0.01) else 1.0
+    env = np.clip(env / ref, 0, 1)
+    out = np.zeros_like(env)
+    for i in range(n):  # fast attack, slower release
+        prev = out[i - 1] if i else 0
+        out[i] = env[i] if env[i] > prev else prev * 0.6 + env[i] * 0.4
+    return out
+
+
+def draw_character(t, amp, cfg):
+    """A friendly cartoon host. Returns an RGBA image (360x420) to paste on the frame."""
+    cw, chh = 360, 420
+    L = Image.new("RGBA", (cw * 2, chh * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    S = 2
+    body = hex_rgb(cfg.get("color", "#ffb703"))
+    dark = tuple(int(c * 0.7) for c in body)
+    bob = 6 * math.sin(t * 3) - 10 * amp
+    cx, cy, r = 180, 250 + bob, 135
+    squash = 1 + 0.04 * amp
+
+    def ell(x0, y0, x1, y1, **kw):
+        d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], **kw)
+
+    # shadow
+    ell(cx - 110, 395, cx + 110, 415, fill=(0, 0, 0, 60))
+    # antenna
+    d.line([(cx * S, (cy - r + 10) * S), ((cx + 25) * S, (cy - r - 55) * S)], fill=dark, width=8 * S)
+    ell(cx + 25 - 18, cy - r - 55 - 18, cx + 25 + 18, cy - r - 55 + 18, fill=(255, 80, 90))
+    # arms (one waves while talking)
+    wave = math.sin(t * 8) * 18 * amp
+    d.line([((cx - r + 15) * S, cy * S), ((cx - r - 35) * S, (cy + 50) * S)], fill=dark, width=22 * S)
+    d.line([((cx + r - 15) * S, cy * S), ((cx + r + 35) * S, (cy - 60 + wave) * S)], fill=dark, width=22 * S)
+    ell(cx + r + 35 - 20, cy - 60 + wave - 20, cx + r + 35 + 20, cy - 60 + wave + 20, fill=body)
+    # body
+    ell(cx - r * squash, cy - r / squash, cx + r * squash, cy + r / squash, fill=body, outline=dark, width=6 * S)
+    # eyes (blink every ~3.2 s)
+    blink = (t % 3.2) < 0.12
+    for ex in (cx - 48, cx + 48):
+        ey = cy - 30
+        if blink:
+            d.line([((ex - 24) * S, ey * S), ((ex + 24) * S, ey * S)], fill=(30, 30, 40), width=7 * S)
+        else:
+            ell(ex - 28, ey - 32, ex + 28, ey + 32, fill=(255, 255, 255))
+            ell(ex - 14 + 4, ey - 14, ex + 14 + 4, ey + 18, fill=(30, 30, 40))
+            ell(ex + 2, ey - 10, ex + 12, ey, fill=(255, 255, 255))
+    # cheeks
+    for ex in (cx - 85, cx + 85):
+        ell(ex - 18, cy + 15, ex + 18, cy + 35, fill=(255, 120, 130, 150))
+    # mouth: opens with the voice
+    mh = 6 + 46 * amp
+    mw = 46 + 10 * amp
+    my = cy + 45
+    if amp < 0.08:
+        d.arc([(cx - 32) * S, (my - 22) * S, (cx + 32) * S, (my + 14) * S], 20, 160, fill=(60, 20, 30), width=7 * S)
+    else:
+        ell(cx - mw / 2, my - mh / 2, cx + mw / 2, my + mh / 2, fill=(90, 20, 40))
+        if mh > 24:
+            ell(cx - mw / 3, my + mh / 2 - 16, cx + mw / 3, my + mh / 2 - 2, fill=(240, 100, 120))
+    return L.reduce(2)
+
+
+# visuals that fill the full width (kept full size when a character host is shown)
+FULL_BLEED = {"sunset"}
+
 VISUALS = {"question": v_question, "spectrum": v_spectrum, "particles": v_particles, "waves": v_waves,
            "eye": v_eye, "sunset": v_sunset, "cta": v_cta}
 
@@ -337,11 +494,10 @@ def gradient(top, bot):
 
 
 def wrap(text, size, maxw):
-    f = font(size)
     lines, cur = [], ""
     for w in text.split():
         trial = (cur + " " + w).strip()
-        if f.getlength(trial) <= maxw or not cur:
+        if text_width(trial, size) <= maxw or not cur:
             cur = trial
         else:
             lines.append(cur)
@@ -350,8 +506,11 @@ def wrap(text, size, maxw):
     return lines
 
 
-def render(cfg, scenes, chunks, total, audio_path, out_path):
+def render(cfg, scenes, chunks, total, audio_path, out_path, mouth=None):
     bgs = [gradient(*s["bg"]) for s in scenes]
+    char_cfg = cfg.get("character")
+    if char_cfg is True:
+        char_cfg = {}
     n = int(total * FPS)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", audio_path, "-c:v", "libx264", "-preset", "medium", "-crf", "20",
@@ -371,7 +530,17 @@ def render(cfg, scenes, chunks, total, audio_path, out_path):
         L = Layer()
         VISUALS[sc["visual"]](L, lt, sc["end"] - sc["start"])
         ill = L.done()
-        frame.paste(ill, (0, ILL_Y), ill)
+        if char_cfg is not None:
+            if sc["visual"] in FULL_BLEED:
+                frame.paste(ill, (0, ILL_Y), ill)
+            else:
+                # make room for the host: shrink the illustration a bit
+                ill = ill.resize((int(W * 0.8), int(IH * 0.8)), Image.BILINEAR)
+                frame.paste(ill, (int(W * 0.1), ILL_Y - 20), ill)
+            ch_img = draw_character(t, float(mouth[min(fi, len(mouth) - 1)]), char_cfg)
+            frame.paste(ch_img, (W - 360 - 10, 1150), ch_img)
+        else:
+            frame.paste(ill, (0, ILL_Y), ill)
 
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
@@ -383,17 +552,15 @@ def render(cfg, scenes, chunks, total, audio_path, out_path):
         lines = wrap(sc["headline"], 88, 960)
         y0 = 330 - (len(lines) - 1) * 52 + (1 - hp) * 60
         for i, ln in enumerate(lines):
-            d.text((W / 2, y0 + i * 104), ln, font=font(88), anchor="mm", fill=(255, 255, 255, int(255 * hp)),
-                   stroke_width=7, stroke_fill=(0, 0, 0, int(200 * hp)))
+            draw_mixed(d, W / 2, y0 + i * 104, ln, 88, (255, 255, 255, int(255 * hp)), 7, (0, 0, 0, int(200 * hp)))
         # captions: karaoke-style word highlight
         while ci < len(chunks) - 1 and t >= chunks[ci + 1]["start"]:
             ci += 1
         ch = chunks[ci]
         if ch["start"] <= t < ch["end"]:
-            f = font(80)
             texts = [w["text"].upper() for w in ch["words"]]
             gap = 24
-            widths = [f.getlength(x) for x in texts]
+            widths = [wfont(x, 80).getlength(x) for x in texts]
             lines_w, cur, curw = [], [], 0
             for i, wdt in enumerate(widths):
                 if cur and curw + gap + wdt > 1000:
@@ -410,7 +577,7 @@ def render(cfg, scenes, chunks, total, audio_path, out_path):
                 for i in idxs:
                     w = ch["words"][i]
                     active = w["start"] <= t < (ch["words"][i + 1]["start"] if i + 1 < len(ch["words"]) else ch["end"])
-                    d.text((x, y), texts[i], font=f, anchor="lm",
+                    d.text((x, y), texts[i], font=wfont(texts[i], 80), anchor="lm",
                            fill=(255, 214, 10, 255) if active else (255, 255, 255, 255),
                            stroke_width=9, stroke_fill=(0, 0, 0, 255))
                     x += widths[i] + gap
@@ -435,12 +602,13 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 
     print("1/3 Generating voiceover...")
-    scenes, words, mix, total = build_timeline(cfg)
+    scenes, words, mix, total, voice = build_timeline(cfg)
     audio_path = os.path.splitext(out)[0] + ".wav"
     sf.write(audio_path, mix, SR)
     chunks = caption_chunks(words)
     print(f"2/3 Rendering {total:.1f}s of video...")
-    render(cfg, scenes, chunks, total, audio_path, out)
+    mouth = mouth_envelope(voice, total) if cfg.get("character") else None
+    render(cfg, scenes, chunks, total, audio_path, out, mouth)
     os.remove(audio_path)
     print(f"3/3 Done: {out}")
 
