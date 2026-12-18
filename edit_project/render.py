@@ -32,7 +32,7 @@ for p in plan['punches']:           # {s,e,z}
 cuts=plan['cuts']; TR=6
 flash=set(int(round(c*FPS)) for c in plan.get('flash',[]))
 ff=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-    '-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p',OUT]
+    '-c:v','libx264','-preset','medium','-crf','10','-pix_fmt','yuv420p',OUT]
 pr=subprocess.Popen(ff,stdin=subprocess.PIPE)
 f0=int(T0*FPS); cap.set(cv2.CAP_PROP_POS_FRAMES,f0); i=f0
 DUR=N/FPS
@@ -59,7 +59,7 @@ while True:
     # crop centre clamp
     hw,hh=W/(2*z),H/(2*z); ccx=min(max(ccx,hw),W-hw); ccy=min(max(ccy,hh),H-hh)
     M=np.array([[z,0,W/2-z*ccx+sx],[0,z,H/2-z*ccy+sy]],np.float32)
-    out=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    out=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT)
     if blur>2:
         k=np.zeros((blur*2+1,1),np.float32); k[:,0]=1/(blur*2+1)   # vertical whip blur
         out=cv2.filter2D(cv2.resize(out,(W//2,H//2)),-1,k); out=cv2.resize(out,(W,H))

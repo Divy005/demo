@@ -48,7 +48,7 @@ ass=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","Wra
 "Style: Kick,Poppins ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,6,3,5,40,40,40,1",
 "","[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 for s,e,m,k,col,y,size,f in C:
-    rot=random.choice([-3,-2,2,3])
+    rot=0
     pop=r"{\fscx30\fscy30\t(0,110,\fscx115\fscy115)\t(110,190,\fscx100\fscy100)\fad(0,140)"
     ass.append(f"Dialogue: 1,{ts(s)},{ts(e)},Main,,0,0,0,,{pop}\\an5\\pos(540,{y})\\frz{rot}\\fs{size}\\1c{col}}}{m}")
     if k:
@@ -61,8 +61,7 @@ def ld(n):
 S={n:ld(n+'.wav') for n in ['whoosh','pop','hit','ding']}
 def add(n,t,g=1.0):
     a=int(t*SR); x=S[n]*g; tr[a:a+len(x)]+=x
-for s,e,m,k,c,y,z,f in C: add(f,max(s-0.01,0),0.7 if f=='pop' else 0.9)
-for c in insert_cuts: add('whoosh',c-0.2,0.9)
+for c in insert_cuts: add('whoosh',c-0.2,0.45)
 w=wave.open('sfx_track.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(tr,-1,1)*32767).astype(np.int16).tobytes()); w.close()
 print(len(C),'captions',len(punches),'punches',len(framing),'framing blocks')
