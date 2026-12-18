@@ -1,0 +1,53 @@
+{
+  "title": "આકાશ blue કેમ છે?",
+  "engine": "edge",
+  "voice": "gu-IN-DhwaniNeural",
+  "rate": "+5%",
+  "handle": "@yourchannel",
+  "music": true,
+  "character": {"color": "#ffb703"},
+  "scenes": [
+    {
+      "headline": "આકાશ BLUE કેમ છે?",
+      "text": "આકાશ blue કેમ દેખાય છે, purple કેમ નહીં? જવાબ ખૂબ જ interesting છે!",
+      "visual": "question",
+      "bg": ["#1e3c72", "#2a5298"]
+    },
+    {
+      "headline": "Sunlight = બધા colors",
+      "text": "Sunlight આપણને સફેદ દેખાય છે, પણ હકીકતમાં તેમાં rainbow ના બધા જ colors ભળેલા હોય છે.",
+      "visual": "spectrum",
+      "bg": ["#141e30", "#243b55"]
+    },
+    {
+      "headline": "હવાના નાના molecules",
+      "text": "જ્યારે sunlight આપણા atmosphere માં આવે છે, ત્યારે તે nitrogen અને oxygen ના નાના molecules સાથે અથડાય છે.",
+      "visual": "particles",
+      "bg": ["#0f2027", "#2c5364"]
+    },
+    {
+      "headline": "Rayleigh scattering",
+      "text": "Blue light ના waves નાના અને ઝડપી હોય છે, એટલે તે આખા આકાશમાં ફેલાઈ જાય છે. Red light ના waves લાંબા હોય છે, એટલે તે સીધા પસાર થઈ જાય છે.",
+      "visual": "waves",
+      "bg": ["#0b1d3a", "#1c4e80"]
+    },
+    {
+      "headline": "તો purple કેમ નહીં?",
+      "text": "Violet તો હજુ વધારે scatter થાય છે, પણ આપણી આંખો blue માટે વધારે sensitive છે. એટલે આકાશ આપણને blue દેખાય છે.",
+      "visual": "eye",
+      "bg": ["#232526", "#414345"]
+    },
+    {
+      "headline": "અને sunset?",
+      "text": "Sunset વખતે light ને ઘણી વધારે હવામાંથી પસાર થવું પડે છે. Blue રસ્તામાં જ scatter થઈ જાય છે, અને ફક્ત red અને orange colors આપણી આંખો સુધી પહોંચે છે.",
+      "visual": "sunset",
+      "bg": ["#2b1055", "#ff7e5f"]
+    },
+    {
+      "headline": "રોજ કંઈક નવું શીખો",
+      "text": "આવા જ amazing science facts માટે follow કરો!",
+      "visual": "cta",
+      "bg": ["#1e3c72", "#2a5298"]
+    }
+  ]
+}

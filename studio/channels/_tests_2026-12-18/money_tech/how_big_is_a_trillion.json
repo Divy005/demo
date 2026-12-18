@@ -1,0 +1,152 @@
+{
+  "engine": "kokoro",
+  "lang": "en-us",
+  "speed": 1.0,
+  "music": true,
+  "handle": "@moneytech.explained",
+  "voice": "am_michael",
+  "title": "How big is a trillion?",
+  "scenes": [
+    {
+      "headline": "Million. Billion. Trillion.",
+      "visual": "bigtext",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "1,000,000",
+            "size": 80
+          },
+          {
+            "text": "1,000,000,000",
+            "size": 72
+          },
+          {
+            "text": "1,000,000,000,000",
+            "size": 62,
+            "color": "#ffc300"
+          }
+        ],
+        "stagger": 0.7
+      },
+      "text": "Million, billion, trillion. They sound almost the same. But they are wildly different. Let's count them in seconds."
+    },
+    {
+      "headline": "1 million seconds",
+      "visual": "bigtext",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "1,000,000 seconds",
+            "size": 70
+          },
+          {
+            "text": "≈ 11.6 days",
+            "color": "#58d68d",
+            "size": 120
+          }
+        ],
+        "gap": 190
+      },
+      "text": "One million seconds is about eleven and a half days. Less than two weeks."
+    },
+    {
+      "headline": "1 billion seconds",
+      "visual": "bars",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "max": 31.7,
+        "stagger": 0.3,
+        "grow": 1.0,
+        "items": [
+          {
+            "label": "1 million seconds",
+            "value": 0.0317,
+            "color": "#58d68d",
+            "display": "11.6 days"
+          },
+          {
+            "label": "1 billion seconds",
+            "value": 31.7,
+            "color": "#4dabf7",
+            "display": "31.7 years"
+          }
+        ]
+      },
+      "text": "One billion seconds? That's almost thirty two years. Basically, a whole chunk of your life."
+    },
+    {
+      "headline": "1 trillion seconds",
+      "visual": "bars",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "max": 31.7,
+        "stagger": 0.3,
+        "grow": 1.0,
+        "items": [
+          {
+            "label": "1 million seconds",
+            "value": 0.0317,
+            "color": "#58d68d",
+            "display": "11.6 days"
+          },
+          {
+            "label": "1 billion seconds",
+            "value": 31.7,
+            "color": "#4dabf7",
+            "display": "31.7 years"
+          },
+          {
+            "label": "1 trillion seconds",
+            "value": 31688,
+            "color": "#ffc300",
+            "display": "31,700 years"
+          }
+        ]
+      },
+      "text": "And one trillion seconds is about thirty one thousand, seven hundred years. That's longer than all of recorded human history."
+    },
+    {
+      "headline": "Now think about money",
+      "visual": "emoji",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "items": [
+          {
+            "emoji": "💰",
+            "label": "a 'trillion-dollar' company"
+          }
+        ]
+      },
+      "text": "So the next time you hear about a trillion dollar company, or a trillion dollars of debt, remember how enormous that really is."
+    },
+    {
+      "headline": "Money & tech, made simple",
+      "visual": "cta",
+      "bg": [
+        "#232526",
+        "#414345"
+      ],
+      "params": {
+        "sub": "Follow for more explained simply"
+      },
+      "text": "Follow for more money and tech facts that change how you see the world."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "engine": "kokoro",
+  "lang": "en-us",
+  "speed": 1.0,
+  "music": true,
+  "handle": "@moneytech.explained",
+  "voice": "am_michael",
+  "title": "Start at 25 or 35?",
+  "footnote": "Example assumes 8% yearly return, compounded monthly. Not financial advice.",
+  "scenes": [
+    {
+      "headline": "Who ends up richer?",
+      "visual": "emoji",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "vs": true,
+        "items": [
+          {
+            "emoji": "👩",
+            "label": "Alex",
+            "sub": "starts at 25"
+          },
+          {
+            "emoji": "👨",
+            "label": "Sam",
+            "sub": "starts at 35"
+          }
+        ]
+      },
+      "text": "Two friends invest the same amount every month. Who ends up richer? The answer surprises most people."
+    },
+    {
+      "headline": "Alex: 10 years, then stops",
+      "visual": "bigtext",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "$200 / month",
+            "color": "#ffc300"
+          },
+          {
+            "text": "age 25 → 35",
+            "size": 80
+          },
+          {
+            "text": "then STOPS",
+            "color": "#ff6b6b",
+            "size": 80
+          }
+        ]
+      },
+      "text": "Alex invests two hundred dollars a month from age twenty five to thirty five. Then she stops, and never adds another dollar."
+    },
+    {
+      "headline": "Sam: 30 years, never stops",
+      "visual": "bigtext",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "$200 / month",
+            "color": "#8aa0c8"
+          },
+          {
+            "text": "age 35 → 65",
+            "size": 80
+          },
+          {
+            "text": "never stops",
+            "color": "#58d68d",
+            "size": 80
+          }
+        ]
+      },
+      "text": "Sam starts at thirty five, and invests the same two hundred dollars every single month, all the way to sixty five."
+    },
+    {
+      "headline": "At age 65...",
+      "visual": "bars",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "prefix": "$",
+        "items": [
+          {
+            "label": "Alex",
+            "value": 400130,
+            "color": "#ffc300",
+            "sub": "put in only $24,000"
+          },
+          {
+            "label": "Sam",
+            "value": 298072,
+            "color": "#8aa0c8",
+            "sub": "put in $72,000"
+          }
+        ]
+      },
+      "text": "Sam put in three times more money. But at sixty five, Alex has about four hundred thousand dollars, and Sam has less than three hundred thousand."
+    },
+    {
+      "headline": "Compound interest",
+      "visual": "curve",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "monthly": 200,
+        "rate": 0.08,
+        "years": 40
+      },
+      "text": "Why? Compound interest. Your returns start earning their own returns, and the curve gets steeper every year. Time matters more than the amount."
+    },
+    {
+      "headline": "Money & tech, made simple",
+      "visual": "cta",
+      "bg": [
+        "#0f2027",
+        "#203a43"
+      ],
+      "params": {
+        "sub": "Follow for more explained simply"
+      },
+      "text": "So start early, even with a small amount. Follow for more money lessons, explained simply."
+    }
+  ]
+}

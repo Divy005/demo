@@ -1,0 +1,116 @@
+{
+  "engine": "kokoro",
+  "lang": "en-us",
+  "speed": 1.0,
+  "music": true,
+  "handle": "@curious.science",
+  "character": {
+    "color": "#ffb703"
+  },
+  "voice": "af_heart",
+  "title": "Why do leap years exist?",
+  "scenes": [
+    {
+      "headline": "Why February 29?",
+      "visual": "calendar",
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ],
+      "params": {
+        "pop_at": 1.2
+      },
+      "text": "Why does February get an extra day, only some years? It's all about the Sun."
+    },
+    {
+      "headline": "One trip around the Sun",
+      "visual": "orbit",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "label": "1 orbit ≈ 365.25 days",
+        "extra_label": "+6 hours"
+      },
+      "text": "Earth takes about three hundred sixty five and a quarter days to go around the Sun. But our calendar only has three hundred sixty five."
+    },
+    {
+      "headline": "6 hours behind, every year",
+      "visual": "bigtext",
+      "bg": [
+        "#141e30",
+        "#243b55"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "year 1: +6 h"
+          },
+          {
+            "text": "year 2: +12 h"
+          },
+          {
+            "text": "year 3: +18 h"
+          },
+          {
+            "text": "year 4: +24 h = 1 day!",
+            "color": "#ffc300"
+          }
+        ],
+        "gap": 150,
+        "stagger": 0.6
+      },
+      "text": "So every year, the calendar falls about six hours behind. After four years, that adds up to one whole day."
+    },
+    {
+      "headline": "So we add a day",
+      "visual": "calendar",
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ],
+      "params": {
+        "pop_at": 0.6
+      },
+      "text": "That's why every fourth year, we add February twenty ninth, to catch back up."
+    },
+    {
+      "headline": "But there's a twist",
+      "visual": "bigtext",
+      "bg": [
+        "#2b1055",
+        "#4b2c7a"
+      ],
+      "params": {
+        "lines": [
+          {
+            "text": "1900 ✗",
+            "color": "#ff6b6b"
+          },
+          {
+            "text": "2000 ✓",
+            "color": "#58d68d"
+          },
+          {
+            "text": "2100 ✗",
+            "color": "#ff6b6b"
+          }
+        ]
+      },
+      "text": "It's actually a bit less than a quarter day. So most century years skip it. Only those divisible by four hundred, like the year two thousand, keep their leap day."
+    },
+    {
+      "headline": "Stay curious!",
+      "visual": "cta",
+      "bg": [
+        "#1e3c72",
+        "#2a5298"
+      ],
+      "params": {
+        "sub": "1 science fact every day"
+      },
+      "text": "Follow for one amazing science fact every day!"
+    }
+  ]
+}
