@@ -26,7 +26,7 @@ C=[ # (orig start, orig end, main, kicker, colour, y, size)
  (83.8,85.1,'YOU\'RE RIGHT','',G,LOW,130),
  (105.3,106.6,'A LITTLE BETTER','JAGGERY IS',G,LOW,112),
  (110.8,112.1,'NOT A HEALTH FOOD','',R,LOW,104),
- (112.7,115.0,'JAGGERY = SUGAR','',Y,LOW,116),
+ (112.7,113.95,'JAGGERY = SUGAR','',Y,LOW,116),
 ]
 C=[(shift(s),shift(e),*r) for s,e,*r in C]
 for s,e,m,*_ in C: assert not any(a<s<b or a<e<b for a,b in anims), m
