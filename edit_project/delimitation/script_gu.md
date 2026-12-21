@@ -4,8 +4,18 @@ Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 
 ## Script
 
-**[0–8s] HOOK** (B-roll: our own headline cards + newspaper-style clippings)
-> Delimitation bill હવે law બની ગયું છે. પણ delimitation ખરેખર છે શું? અને એનાથી તમારા vote પર શું ફરક પડશે? ચાલો, simple ભાષામાં સમજીએ.
+**[0–14s] HOOK v2: date-led intro** (dates checked against the PIB FAQ: 3 Bills introduced in Lok Sabha 30 Nov 2026, passed LS 1 Dec, RS 3 Dec, assent 12 Dec)
+
+| Time | Voice-over | On screen |
+|---|---|---|
+| 0.0–2.5s | 30 November 2026. Parliament માં 3 bills રજૂ થયા. | Parliament wide shot, darkened + blurred; "30 November 2026" types on with a cursor |
+| 2.5–4.5s | 1 December એ Lok Sabha માં pass થયા, | Hard cut to a 2nd House shot; "1 December 2026:" + red "LOK SABHA માં PASS" box |
+| 4.5–7.0s | અને 12 December થી એ હવે law છે. | Our newspaper clippings drop onto the desk; highlighter on "ગુજરાતની 26 થી 39"; ticker runs |
+| 7.0–14s | આજના video માં 3 સવાલ. એક: delimitation ખરેખર છે શું? બે: તમારા vote ની value પર શું ફરક પડશે? અને ત્રણ: Gujarat ની seats 26 થી 39 થશે, તો શું આ fair છે? ચાલો, simple ભાષામાં સમજીએ. | Back on camera (Divy); question cards ① ② ③ slide in at the top one by one, earlier ones fade grey |
+
+Notes:
+- Parliament footage: download it yourself from Sansad TV's official channel (wide House shots only, no close-ups of individual politicians) and credit it on screen ("Courtesy: Sansad TV"). Check Sansad TV's reuse terms first.
+- Real news-site screenshots may be shown as screenshots with the outlet credited, never edited. Skip any whose numbers we can't back with PIB/PRS (e.g. a "543 to 824" headline; a "Gujarat 9%" headline).
 
 **[8–28s] MEETING ROOMS**
 > માની લો બે meeting room છે. Room A માં 10 લોકો મળીને 1 leader select કરે છે, અને Room B માં 100 લોકો મળીને 1 leader. તો Room A માં દરેક વ્યક્તિના vote ની value 10% છે, અને Room B માં ફક્ત 1%. એટલે Room B ના 10 લોકો = Room A નો 1 વ્યક્તિ.
