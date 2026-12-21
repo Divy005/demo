@@ -92,8 +92,12 @@ ff.wait()
 # voice: gentle clean-up, then SFX underneath, then captions burned in
 af = ("[0:a]aresample=48000,highpass=f=70,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,"
       "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[v];[2:a]aresample=48000[s];[v][s]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89[a]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-i", tmp, "-i", f"{WD}/sfx.wav", "-filter_complex",
-                af + f";[1:v]ass={WD}/caps.ass[vv]", "-map", "[vv]", "-map", "[a]", "-t", f"{N / FPS:.3f}",
+# corner logo for the whole video + name bar on the sign-off (both from brand/, same as the jaggery video)
+SIGNOFF = 132.47  # lower.mov is 2.77 s; it slides in on "This is Divy on Zero Noise" and is gone by the last frame
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-i", tmp, "-i", f"{WD}/sfx.wav", "-loop", "1", "-i", f"{WD}/badge.png",
+                "-itsoffset", str(SIGNOFF), "-i", f"{WD}/lower.mov", "-filter_complex",
+                af + f";[1:v]ass={WD}/caps.ass[c];[c][3:v]overlay=0:0:shortest=1[b];[4:v]format=rgba[l];[b][l]overlay=0:0:eof_action=pass,format=yuv420p[vv]",
+                "-map", "[vv]", "-map", "[a]", "-t", f"{N / FPS:.3f}",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT], check=True)
 print("done", OUT)

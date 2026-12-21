@@ -199,7 +199,7 @@ class India(Base):
         fit(india, 6.6, 5.6, [0.3, 3.1, 0])
         self.play(LaggedStart(*[FadeIn(s) for s in india], lag_ratio=0.02), run_time=1.2)
         self.at(C["src"])
-        yr = T("2011 Census", 30, MONO, INK, MEDIUM).move_to([-2.7, 5.6, 0])
+        yr = T("2011 Census", 30, MONO, INK, MEDIUM).move_to([2.6, 5.6, 0])  # clear of the corner logo
         self.play(FadeIn(yr), src.animate.set_opacity(1), run_time=0.5)
 
         def column(x, n, num, name, color):
@@ -376,7 +376,7 @@ class NewLaw(Base):
                 c.set_fill(INK, 1)
             n = T(str(i + 1), 28, weight=SEMIBOLD, color=WHITE if i == k else GREY).move_to(c)
             g.add(VGroup(c, n))
-        return g.arrange(RIGHT, buff=0.2).move_to([-3.0, 5.4, 0])
+        return g.arrange(RIGHT, buff=0.2).move_to([-1.6, 5.4, 0])  # clear of the corner logo
 
     def construct(self):
         C = self.C

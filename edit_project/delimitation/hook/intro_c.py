@@ -15,8 +15,8 @@ MONO = ImageFont.truetype(os.path.expanduser("~/.fonts/IBMPlexMono-Medium.ttf"),
 
 # start frame, file, underline (x0, x1, y) in screenshot px, credit line
 CARDS = [
-    dict(t=0, f="sandesh.png", ul=(1555, 1915, 634), credit="Source: Sandesh · 3 Dec 2026"),
-    dict(t=32, f="ie850.png", ul=(1112, 1555, 452), credit="Source: The Indian Express"),
+    dict(t=0, f="sandesh.png", hl=(80, 556, 488, 622), ul=(1555, 1915, 634), credit="Source: Sandesh · 3 Dec 2026"),
+    dict(t=32, f="ie850.png", hl=(300, 388, 818, 458), ul=(1112, 1555, 452), credit="Source: The Indian Express"),
 ]
 SCALE = 0.5  # card width on screen = 1000 px
 CY = 860
@@ -65,9 +65,14 @@ for f in range(63):  # 8.9-11.0 s of the recording
     g = f - c["t"]
     fr = c["bg"].copy()
     img = c["rgba"].copy()
+    hx0, hy0, hx1, hy1 = c["hl"]  # yellow highlighter sweeps over "Delimitation Bill" first
+    q = smooth((g - 3) / 8)
+    if q > 0:
+        xe = int(hx0 + (hx1 - hx0) * q)
+        img[hy0:hy1, hx0:xe, :3] *= np.array([1.0, 0.91, 0.30], np.float32)
     h, w = img.shape[:2]
     x0, x1, uy = c["ul"]
-    p = smooth((g - 12) / 10)  # underline draws on
+    p = smooth((g - 13) / 10)  # then the red underline draws on under the number
     if p > 0:
         xe = int(x0 + (x1 - x0) * p)
         cv2.line(img, (x0, uy), (xe, uy), (0.86, 0.12, 0.12, 1.0), 9, cv2.LINE_AA)
