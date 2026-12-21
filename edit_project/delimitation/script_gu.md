@@ -1,32 +1,32 @@
-# Zero Noise — ડીલિમિટેશન (≈2 મિનિટ) — Script v2 (Divy's structure, polished)
+# Zero Noise — Delimitation (≈2 min) — Script v3 (final wording, numbers verified 2026-12-21)
 
-Law status (checked 2026-12-20): Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
+Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 
 ## Script
 
-**[0–8s] HOOK** (B-roll: newspaper clippings + news headlines, fast cuts)
-> ડીલિમિટેશન બિલ હવે કાયદો બની ગયો છે. પણ ડીલિમિટેશન ખરેખર છે શું? અને એનાથી તમારા વોટ પર શું ફરક પડશે? ચાલો, સરળ ભાષામાં સમજીએ.
+**[0–8s] HOOK** (B-roll: our own headline cards + newspaper-style clippings)
+> Delimitation bill હવે law બની ગયું છે. પણ delimitation ખરેખર છે શું? અને એનાથી તમારા vote પર શું ફરક પડશે? ચાલો, simple ભાષામાં સમજીએ.
 
-**[8–28s] EXAMPLE: two meeting rooms**
-> માની લો બે મીટિંગ રૂમ છે. રૂમ A માં 10 લોકો મળીને 1 લીડર પસંદ કરે છે, અને રૂમ B માં 100 લોકો મળીને 1 લીડર. તો રૂમ A માં દરેક વ્યક્તિના વોટની તાકાત 10% છે, અને રૂમ B માં ફક્ત 1%. એટલે કે રૂમ B ના 10 લોકો = રૂમ A નો 1 વ્યક્તિ.
+**[8–28s] MEETING ROOMS**
+> માની લો બે meeting room છે. Room A માં 10 લોકો મળીને 1 leader select કરે છે, અને Room B માં 100 લોકો મળીને 1 leader. તો Room A માં દરેક વ્યક્તિના vote ની value 10% છે, અને Room B માં ફક્ત 1%. એટલે Room B ના 10 લોકો = Room A નો 1 વ્યક્તિ.
 
 **[28–45s] INDIA**
-> ભારતમાં પણ આવું જ છે. ઉત્તર પ્રદેશમાં એક MP આશરે 30 લાખ લોકોને રજૂ કરે છે, અને કેરળમાં આશરે 18 લાખ. પણ સંસદમાં બંનેનો વોટ એક જ. એટલે બંને જગ્યાએ તમારા વોટની કિંમત સરખી નથી. જ્યારે લોકશાહીનો નિયમ છે: One vote, one value.
+> India માં પણ આવું જ છે. Uttar Pradesh માં એક MP આશરે 30 લાખ લોકોને represent કરે છે, અને Kerala માં આશરે 18 લાખ. પણ Parliament માં બંનેનો vote એક જ. એટલે બંને જગ્યાએ તમારા vote ની value same નથી. જ્યારે democracy નો rule છે: One vote, one value.
 
 **[45–55s] WHAT IS DELIMITATION**
-> ડીલિમિટેશન એટલે વસ્તી પ્રમાણે મતવિસ્તારોની સીમા ફરીથી દોરવી, જેથી દરેક MP લગભગ સરખા લોકોને રજૂ કરે.
+> Delimitation એટલે population પ્રમાણે constituencies ની boundary ફરીથી draw કરવી, જેથી દરેક MP લગભગ same number of લોકોને represent કરે.
 
 **[55–75s] HISTORY**
-> 1951, 1961 અને 1971ની વસ્તી ગણતરી પછી આવું થયું. 1971માં ભારતની વસ્તી હતી આશરે 55 કરોડ, અને લોકસભામાં 543 સીટ. પછી 1976માં સીટ ફ્રીઝ કરી દેવાઈ, જેથી વસ્તી નિયંત્રણ કરનાર રાજ્યોને નુકસાન ન થાય. આજે વસ્તી આશરે 145 કરોડ છે, અઢી ગણીથી વધુ. છતાં સીટ હજી 543.
+> 1951, 1961 અને 1971 ની census પછી આવું થયું. 1971 માં India ની population હતી આશરે 55 crore, અને એના આધારે Lok Sabha ની seats થઈ 543. પછી 1976 માં seats freeze કરી દેવાઈ, જેથી population control કરનાર states ને નુકસાન ન થાય. આજે population આશરે 146 crore છે, લગભગ 2.7 ગણી. છતાં seats હજી 543.
 
 **[75–100s] THE NEW LAW: 3 THINGS**
-> નવા કાયદામાં 3 મુખ્ય વાત છે.
-> એક: દરેક રાજ્યની સીટ 50% વધશે, પણ દરેક રાજ્યનો હિસ્સો એટલો જ રહેશે. જેમ કે ગુજરાતની 26 સીટ થશે 39.
-> બે: લોકસભા અને વિધાનસભામાં મહિલાઓ માટે 33% સીટ અનામત.
-> ત્રણ: રાજ્યોની સીટ સંખ્યા 2051 સુધી લૉક.
+> નવા law માં 3 main વાત છે.
+> એક: દરેક state ની seats 50% વધશે, પણ દરેક state નો power same જ રહેશે. જેમ કે Gujarat ની 26 seats થશે 39.
+> બે: Lok Sabha અને Assemblies માં women માટે 33% seats reserved.
+> ત્રણ: દરેક state ની seats 2051 સુધી lock.
 
 **[100–120s] THE TWIST + CLOSE**
-> પણ એક વાત ધ્યાનમાં રાખજો. રાજ્યની અંદર સીમાઓ ફરીથી દોરાશે, એટલે ત્યાં વોટની કિંમત લગભગ સરખી થશે. પણ UP અને કેરળ વચ્ચેનો ફરક જાણીજોઈને રાખવામાં આવ્યો છે, જેથી વસ્તી નિયંત્રણ કરનાર રાજ્યો સજા ન ભોગવે. તો શું આ યોગ્ય સંતુલન છે? કોમેન્ટમાં જરૂર કહો.
+> પણ એક વાત ધ્યાનમાં રાખજો. State ની અંદર boundaries ફરીથી draw થશે, એટલે ત્યાં vote ની value લગભગ same થશે. પણ UP અને Kerala વચ્ચેનો gap જાણીજોઈને રાખવામાં આવ્યો છે, જેથી population control કરનાર states ને સજા ન મળે. તો શું આ સાચું balance છે? Comment માં જરૂર કહો.
 > This is Divy on Zero Noise.
 
 ## Animation / B-roll cues
@@ -40,10 +40,22 @@ Law status (checked 2026-12-20): Constitution (107th Amendment) Act, 2026, in fo
 | 3 things | Step counter ①②③; Gujarat 26 → 39; 33% seat highlight in the seat chart; lock icon "2051" |
 | Twist | Bars: UP 30 → 20 lakh, Kerala 18 → 12 lakh per MP (ratio unchanged) |
 
-## Fact notes (changes from the raw draft)
-- "150 crore" → **about 145 crore** (UN estimate for 2025–26 ≈ 146 crore). 55 → 145 is **more than 2.5×**, not 3×.
-- "28 lakh" → **about 30 lakh** for UP (projected ≈ 24 crore ÷ 80 seats); Kerala ≈ 3.6 crore ÷ 20 = **18 lakh**. On 2011 Census numbers it was 25 vs 17 lakh.
-- "Every 10 years until 1973" → delimitation followed the **1951, 1961 and 1971 censuses**; seats frozen in **1976** (42nd Amendment), extended in 2001 (84th).
-- "2052" → **2051**.
-- "Boundary lock" → what is locked till 2051 is **each state's number of seats** (its share); boundaries inside a state are redrawn by the commission (2011 Census).
-- Ending "one vote = one value": the law does **not** fully achieve this between states. A uniform 50% increase keeps the UP–Kerala gap on purpose. Inside a state it moves toward equal value. The script says this honestly instead of claiming one vote = one value.
+## Number check (every number in the script)
+| Claim | Verified value | Source |
+|---|---|---|
+| Became law | Assent + in force 12 Dec 2026 | Onmanorama, Deccan Herald, The Federal, civique.io (PIB brief) |
+| UP ≈ 30 lakh per MP | 24.3 crore (TG projection 2026) ÷ 80 = 30.4 lakh | Technical Group on Population Projections via StatisticsTimes / newsy.in |
+| Kerala ≈ 18 lakh per MP | 3.62 crore ÷ 20 = 18.1 lakh | Technical Group via StatisticsTimes |
+| Delimitation after 1951, 1961, 1971 census | Commissions 1952, 1963, 1973 | ECI "Leap of Faith"; Wikipedia: Delimitation Commission |
+| 1971 population ≈ 55 crore | Census 1971: 54.8 crore | Census of India |
+| 543 seats from 1971 basis | 1971-based round gave 542, +1 Sikkim = 543 (1977) | ECI; Wikipedia |
+| 1976 freeze | 42nd Amendment, to encourage population control | PRS; Business Standard |
+| Today ≈ 146 crore, ≈ 2.7× | UN WPP: 146.39 crore (2025); 146.4 ÷ 54.8 = 2.67 | UNFPA; UN report coverage |
+| +50% seats for every state | Yes, Lok Sabha and Assemblies | PIB FAQ; GS Times; PRS |
+| Gujarat 26 → 39 | 26 × 1.5 = 39 | Wikipedia (132nd Amendment Bill page) |
+| 33% for women | One-third, Lok Sabha + State Assemblies, after first delimitation | PIB FAQ |
+| Lock till 2051 | Each state's seat share frozen till 2051 | PRS; civique.io |
+| Boundaries inside states redrawn | Commission uses 2011 Census | PRS via upscprep / civique.io |
+| UP 30→20, Kerala 18→12 lakh (twist visual) | 24.3 cr ÷ 120 = 20.2; 3.62 cr ÷ 30 = 12.1 | derived |
+
+Note: a Supreme Court hearing on challenges to the Act is reported for 6 Jan 2027 (single source, not in script).
