@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 OUT = sys.argv[1]
 STILL = sys.argv[2] if len(sys.argv) > 2 else None
-W, H, FPS, N = 1080, 1920, 30, 90
+W, H, FPS, N = 1080, 1920, 30, 106  # 2.2-5.75 s of the recording
 F = os.path.expanduser("~/.fonts/")
 rng = np.random.default_rng(21)
 
@@ -22,7 +22,7 @@ BILLS = [
 ]
 T_IN = [0, 9, 18]  # frame each page starts flying in
 LAND = 10  # frames to land
-STAMP_T = 46
+STAMP_T = 52  # lands on "controversial"
 
 
 def font(name, size):
@@ -205,8 +205,6 @@ for f in range(N):
     fr = fr * vign
     fr = fr + cv2.resize(rng.normal(0, 0.015, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None]
     img = (np.clip(fr, 0, 1) * 255).astype(np.uint8)
-    if not STILL:
-        cv2.putText(img, "PLACEHOLDER - Sansad TV still", (40, 300), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (150, 150, 150), 2, cv2.LINE_AA)
     ff.stdin.write(img.tobytes())
 ff.stdin.close()
 ff.wait()

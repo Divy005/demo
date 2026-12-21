@@ -16,7 +16,7 @@ MONO = ImageFont.truetype(os.path.expanduser("~/.fonts/IBMPlexMono-Medium.ttf"),
 # start frame, file, underline (x0, x1, y) in screenshot px, credit line
 CARDS = [
     dict(t=0, f="sandesh.png", ul=(1555, 1915, 634), credit="Source: Sandesh · 3 Dec 2026"),
-    dict(t=38, f="ie850.png", ul=(1112, 1555, 452), credit="Source: The Indian Express"),
+    dict(t=32, f="ie850.png", ul=(1112, 1555, 452), credit="Source: The Indian Express"),
 ]
 SCALE = 0.5  # card width on screen = 1000 px
 CY = 860
@@ -60,7 +60,7 @@ vign = (1 - 0.4 * (((xx - W / 2) / (W / 1.3)) ** 2 + ((yy - H / 2) / (H / 1.3)) 
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                        "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
 
-for f in range(75):
+for f in range(63):  # 8.9-11.0 s of the recording
     c = CARDS[1] if f >= CARDS[1]["t"] else CARDS[0]
     g = f - c["t"]
     fr = c["bg"].copy()

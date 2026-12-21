@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT = sys.argv[1]
 SHOTS = sys.argv[2:4] if len(sys.argv) >= 4 else None
 W, H, FPS = 1080, 1920, 30
-FA, FB = 75, 60
+FA, FB = 66, 95  # timed to the recording: date 0-2.2 s, "1 December ... pass" 5.75-8.9 s
 F = os.path.expanduser("~/.fonts/")
 rng = np.random.default_rng(11)
 
@@ -155,7 +155,7 @@ for f in range(FA + FB):
     txt = txt_full[0][:n]
     typing = n < len(txt_full[0])
     cursor = typing or (f // 12) % 2 == 0
-    if f >= FA and (f - FA) > 40:
+    if f >= FA and (f - FA) > 46:
         cursor = False  # box takes over
     a, sh, glow = text_layer(txt, y, cursor)
     fr[:] = fr * (1 - 0.55 * sh) + 0.10 * glow
@@ -163,7 +163,7 @@ for f in range(FA + FB):
 
     if f >= FA:
         g = f - FA
-        t = g - 30  # box pops after the date has typed
+        t = g - 49  # box pops on "Lok Sabha માં pass"
         if t >= 0:
             p = min(1, t / 6)
             sc = 1.12 - 0.12 * (1 - (1 - p) ** 3)
@@ -174,8 +174,6 @@ for f in range(FA + FB):
     fr = fr * vign
     fr = fr + cv2.resize(rng.normal(0, 0.02, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None]
     img = (np.clip(fr, 0, 1) * 255).astype(np.uint8)
-    if not SHOTS:  # mark the stand-in so nobody mistakes it for the final
-        cv2.putText(img, "PLACEHOLDER - Sansad TV clip", (40, 300), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (150, 150, 150), 2, cv2.LINE_AA)
     ff.stdin.write(img.tobytes())
 ff.stdin.close()
 ff.wait()
