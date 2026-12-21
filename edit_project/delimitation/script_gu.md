@@ -1,4 +1,4 @@
-# Zero Noise — Delimitation (≈2 min) — Script v3 (final wording, numbers verified 2026-12-21)
+# Zero Noise — Delimitation (≈2 min) — Script v4 (numbers checked against PIB FAQ + PRS summary, 2026-12-21)
 
 Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 
@@ -11,13 +11,13 @@ Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 > માની લો બે meeting room છે. Room A માં 10 લોકો મળીને 1 leader select કરે છે, અને Room B માં 100 લોકો મળીને 1 leader. તો Room A માં દરેક વ્યક્તિના vote ની value 10% છે, અને Room B માં ફક્ત 1%. એટલે Room B ના 10 લોકો = Room A નો 1 વ્યક્તિ.
 
 **[28–45s] INDIA**
-> India માં પણ આવું જ છે. Uttar Pradesh માં એક MP આશરે 30 લાખ લોકોને represent કરે છે, અને Kerala માં આશરે 18 લાખ. પણ Parliament માં બંનેનો vote એક જ. એટલે બંને જગ્યાએ તમારા vote ની value same નથી. જ્યારે democracy નો rule છે: One vote, one value.
+> India માં પણ આવું જ છે. 2011 ની census પ્રમાણે, Uttar Pradesh માં એક MP આશરે 25 લાખ લોકોને represent કરે છે, અને Kerala માં આશરે 17 લાખ. પણ Parliament માં બંનેનો vote એક જ. એટલે બંને જગ્યાએ તમારા vote ની value same નથી. જ્યારે democracy નો rule છે: One vote, one value.
 
 **[45–55s] WHAT IS DELIMITATION**
 > Delimitation એટલે population પ્રમાણે constituencies ની boundary ફરીથી draw કરવી, જેથી દરેક MP લગભગ same number of લોકોને represent કરે.
 
 **[55–75s] HISTORY**
-> 1951, 1961 અને 1971 ની census પછી આવું થયું. 1971 માં India ની population હતી આશરે 55 crore, અને એના આધારે Lok Sabha ની seats થઈ 543. પછી 1976 માં seats freeze કરી દેવાઈ, જેથી population control કરનાર states ને નુકસાન ન થાય. આજે population આશરે 146 crore છે, લગભગ 2.7 ગણી. છતાં seats હજી 543.
+> 1951, 1961 અને 1971 ની census પછી આવું થયું. 1971 માં India ની population હતી આશરે 55 crore, અને એના આધારે Lok Sabha ની seats થઈ 543. પછી 1976 માં seats freeze કરી દેવાઈ, જેથી population control કરનાર states ને નુકસાન ન થાય. આજે population આશરે 140 crore છે, અઢી ગણીથી વધુ. છતાં seats હજી 543.
 
 **[75–100s] THE NEW LAW: 3 THINGS**
 > નવા law માં 3 main વાત છે.
@@ -44,18 +44,29 @@ Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 | Claim | Verified value | Source |
 |---|---|---|
 | Became law | Assent + in force 12 Dec 2026 | Onmanorama, Deccan Herald, The Federal, civique.io (PIB brief) |
-| UP ≈ 30 lakh per MP | 24.3 crore (TG projection 2026) ÷ 80 = 30.4 lakh | Technical Group on Population Projections via StatisticsTimes / newsy.in |
-| Kerala ≈ 18 lakh per MP | 3.62 crore ÷ 20 = 18.1 lakh | Technical Group via StatisticsTimes |
+| UP ≈ 25 lakh per MP | Census 2011: 19.98 crore ÷ 80 = 25.0 lakh (the census the new delimitation uses) | Census of India 2011 |
+| Kerala ≈ 17 lakh per MP | Census 2011: 3.34 crore ÷ 20 = 16.7 lakh | Census of India 2011 |
 | Delimitation after 1951, 1961, 1971 census | Commissions 1952, 1963, 1973 | ECI "Leap of Faith"; Wikipedia: Delimitation Commission |
 | 1971 population ≈ 55 crore | Census 1971: 54.8 crore | Census of India |
 | 543 seats from 1971 basis | 1971-based round gave 542, +1 Sikkim = 543 (1977) | ECI; Wikipedia |
 | 1976 freeze | 42nd Amendment, to encourage population control | PRS; Business Standard |
-| Today ≈ 146 crore, ≈ 2.7× | UN WPP: 146.39 crore (2025); 146.4 ÷ 54.8 = 2.67 | UNFPA; UN report coverage |
+| 1971 → today: 54.8 → ~140 crore, >2.5× | PIB FAQ: "grown from 54.8 crore at the 1971 Census to nearly 140 crore today" (UN estimate is higher, ~146 crore) | PIB FAQ (primary) |
 | +50% seats for every state | Yes, Lok Sabha and Assemblies | PIB FAQ; GS Times; PRS |
 | Gujarat 26 → 39 | 26 × 1.5 = 39 | Wikipedia (132nd Amendment Bill page) |
 | 33% for women | One-third, Lok Sabha + State Assemblies, after first delimitation | PIB FAQ |
 | Lock till 2051 | Each state's seat share frozen till 2051 | PRS; civique.io |
 | Boundaries inside states redrawn | Commission uses 2011 Census | PRS via upscprep / civique.io |
-| UP 30→20, Kerala 18→12 lakh (twist visual) | 24.3 cr ÷ 120 = 20.2; 3.62 cr ÷ 30 = 12.1 | derived |
+| UP 25→17, Kerala 17→11 lakh (twist visual) | 19.98 cr ÷ 120 = 16.7; 3.34 cr ÷ 30 = 11.1 | derived from Census 2011 |
 
 Note: a Supreme Court hearing on challenges to the Act is reported for 6 Jan 2027 (single source, not in script).
+
+## Primary-source check (2026-12-21)
+Read directly: PIB FAQ "Delimitation and Women's Reservation" and PRS Bill Summary, Constitution (132nd Amendment) Bill 2026.
+- PIB: bills introduced 30 Nov; Lok Sabha passed 1 Dec; Rajya Sabha 3 Dec; half the States ratified 10 Dec; President's assent 12 Dec 2026.
+- PIB + PRS: seats of each State/UT +50% (fractions rounded to nearest whole number); Assemblies +50%; not readjusted until 2051.
+- PIB + PRS: each State's share stays linked to the 1971 Census until 2051; 42nd Amendment (1976) froze it "as a measure to support family planning"; 84th (2001) extended it.
+- PIB: one-third of seats in Lok Sabha and State Assemblies reserved for women; PRS: for 15 years from commencement of the 106th Amendment (16 Apr 2026).
+- PIB: constituencies within each State redrawn using the latest census on the date the Act commences (2011).
+- PIB: India 54.8 crore (1971 Census) → nearly 140 crore today; 543 seats today, ceiling 850 (815 States + 35 UTs).
+- Gujarat is not listed in PIB's table; 26 × 1.5 = 39 (exact, no rounding needed).
+- Not read: Technical Group population report (government server unreachable). The script no longer uses its projections.
