@@ -4,14 +4,15 @@ Law status: Constitution (107th Amendment) Act, 2026, in force from 12 Dec 2026.
 
 ## Script
 
-**[0–14s] HOOK v2: date-led intro** (dates checked against the PIB FAQ: 3 Bills introduced in Lok Sabha 30 Nov 2026, passed LS 1 Dec, RS 3 Dec, assent 12 Dec)
+**[0–14s] HOOK v3: date-led intro, three Bills** (checked against the PIB FAQ: the three Bills were introduced in the Lok Sabha on 30 Nov 2026, passed by the Lok Sabha on 1 Dec, the Rajya Sabha on 3 Dec, assent 12 Dec. Bill names from PIB/PRS.)
 
 | Time | Voice-over | On screen |
 |---|---|---|
-| 0.0–2.5s | 30 November 2026. Parliament માં 3 bills રજૂ થયા. | Parliament wide shot, darkened + blurred; "30 November 2026" types on with a cursor |
-| 2.5–4.5s | 1 December એ Lok Sabha માં pass થયા, | Hard cut to a 2nd House shot; "1 December 2026:" + red "LOK SABHA માં PASS" box |
-| 4.5–7.0s | અને 12 December થી એ હવે law છે. | Our newspaper clippings drop onto the desk; highlighter on "ગુજરાતની 26 થી 39"; ticker runs |
-| 7.0–14s | આજના video માં 3 સવાલ. એક: delimitation ખરેખર છે શું? બે: તમારા vote ની value પર શું ફરક પડશે? અને ત્રણ: Gujarat ની seats 26 થી 39 થશે, તો શું આ fair છે? ચાલો, simple ભાષામાં સમજીએ. | Back on camera (Divy); question cards ① ② ③ slide in at the top one by one, earlier ones fade grey |
+| 0.0–2.5s | 30 November 2026, | Parliament shot; "30 November 2026" types on |
+| 2.5–5.5s | Parliament માં 3 controversial bills રજૂ થયા, | Three Bill cover pages fly in one by one; yellow labels: The Constitution (132nd Amendment) Bill / The Delimitation (Second) Bill / The Union Territories Laws (Amendment) Second Bill; red CONTROVERSIAL stamp |
+| 5.5–7.5s | જે 1 December એ Lok Sabha માં pass થયા. | "1 December 2026:" + red "LOK SABHA માં PASS" box |
+| 7.5–10s | તો આજના video માં આપણે સમજીશું, | User's real screenshots: Sandesh (underline "543થી 850 સુધી"), The Indian Express (underline "850 Lok Sabha"), source credited |
+| 10–14s | delimitation bill છે શું? અને શા માટે દરેક vote ની value same હોવી જોઈએ? ચાલો, સમજીએ. | On camera; question cards ① ② at the top |
 
 Notes:
 - Parliament footage: download it yourself from Sansad TV's official channel (wide House shots only, no close-ups of individual politicians) and credit it on screen ("Courtesy: Sansad TV"). Check Sansad TV's reuse terms first.
