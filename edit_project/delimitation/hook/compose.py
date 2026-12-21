@@ -1,5 +1,6 @@
 """Compose the 10 s newspaper hook (1080x1920, 30 fps) from the clipping PNGs made by shoot.js.
-Usage: python3 compose.py ASSET_DIR OUT.mp4
+Usage: python3 compose.py ASSET_DIR OUT.mp4 [intro]
+"intro" makes the 2.5 s cut used at 4.5-7 s of the date-led intro: c1, then c2 with its highlight, then the ticker.
 """
 import sys, json, subprocess
 import numpy as np, cv2
@@ -41,6 +42,12 @@ SPEC = {
     "c3": dict(pos=(560, 1720), s=0.6, rot=-3.0, t=182, hl=None),
 }
 TICK_T = 222
+INTRO = len(sys.argv) > 3 and sys.argv[3] == "intro"
+if INTRO:
+    N = 75
+    SPEC = {"c1": dict(pos=(545, 600), s=0.52, rot=-2.2, t=0, hl=None),
+            "c2": dict(pos=(520, 1130), s=0.55, rot=2.6, t=12, hl=30)}
+    TICK_T = 46
 
 
 def ease_out(x):
