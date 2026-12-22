@@ -14,30 +14,30 @@
 
 ---
 
-## A. REEL SCRIPT (≈90 s, Gujarati + English words)
+## A. REEL SCRIPT (≈80–90 s, Gujarati + English words)
 
 **Title (YouTube/FB):** `Europe નો દરવાજો ખુલ્યો! | India–EU Deal થી Gujarat ને શું ફાયદો?`
-**Cover text:** `Surat vs Bangladesh: 12% vs 0%`
+**Cover text:** `India 12% vs Bangladesh 0%`
 
 | Time | Voice-over (record exactly) | On screen / animation |
 |---|---|---|
-| **0–4 s** HOOK | Europe માં Surat નું કાપડ 12% મોંઘું પડતું હતું, અને Bangladesh નું zero duty પર જતું હતું. હવે આ બદલાવાનું છે. | Two price tags slide in: **🇮🇳 Surat +12%** (coral) vs **🇧🇩 Bangladesh 0%** (green). Your face in a corner circle |
-| **4–11 s** NEWS | 16 December એ India અને European Union એ Free Trade Agreement sign કર્યું. 27 દેશો, આશરે 45 કરોડ લોકોનું market. | EU map, 27 countries light up; "16 Dec 2026, SIGNED" stamp; `Source: PIB / EU` |
-| **11–15 s** OPEN LOOP | પણ શું આ ખરેખર Gujarat માટે game changer છે? એક મોટો catch છે, એ અંતમાં કહું છું. | On camera. Card: **"Catch? → અંતમાં"** |
-| **15–33 s** TOY MODEL | માની લો Surat ના એક trader નો ₹1,000 નો shirt. Europe ના border પર 12% duty, એટલે ત્યાં ₹1,120. Bangladesh નો એ જ shirt? ₹1,000 જ, કારણ કે એને પહેલેથી zero duty મળે છે. તો Europe નો buyer order કોને આપશે? FTA લાગુ થયા પછી બંને ₹1,000. હવે લડાઈ price ની નહીં, quality ની. | Two shirts on a scale: ₹1,000 → border gate "+12%" → ₹1,120 vs ₹1,000. The buyer icon picks Bangladesh. Then the India tag drops to ₹1,000 and the scale balances: **"હવે: QUALITY"** |
-| **33–47 s** GUJARAT NUMBERS | અને આ Gujarat માટે મોટી વાત છે. કારણ કે India ના આશરે 25% merchandise exports એકલું Gujarat કરે છે. PIB પ્રમાણે textiles, chemicals, plastics, gems-jewellery જેવા sectors ના 33 billion dollar ના exports પર Europe માં 4 થી 26% duty હતી. Deal લાગુ થતાં જ એ zero. | India outline, Gujarat filled: **"≈25% of exports"**. Icons on Gujarat: Surat (textiles, jewellery), Bharuch–Dahej (chemicals). Counter **$33B: 4–26% → 0%** |
-| **47–58 s** INDIA'S SIDE | બદલામાં India પણ Europe ની cars, wine અને machinery પર duty ઘટાડશે. પણ dairy ને deal માંથી બહાર રાખ્યું છે. એટલે Amul અને આપણા પશુપાલકો ને Europe ના દૂધ સાથે competition નહીં. | Two-way arrows: EU → India (car, wine glass, gear). A "PROTECTED" shield over a milk can: **Dairy, cereals ❌** |
-| **58–75 s** THE CATCH | હવે catch. પહેલું, આ deal હજી લાગુ નથી થઈ. European Parliament અને India ની approval બાકી છે, 2027 માં લાગુ થવાની આશા છે. બીજું, Europe નો carbon tax, CBAM, steel અને aluminium પર ચાલુ જ રહેશે. એટલે Gujarat ના steel exporters માટે duty zero, પણ carbon નો હિસાબ તો આપવો જ પડશે. | Timeline: **Jan 2026 concluded → 16 Dec signed → 2027? in force**. Then a factory chimney with a CO₂ meter: **"CBAM: still applies"** |
-| **75–90 s** TAKEAWAY + CTA | એક line માં: Europe નો દરવાજો ખુલ્યો છે, પણ અંદર જવા માટે quality અને carbon બંને નો હિસાબ આપવો પડશે. તમારો business કે job textiles, chemicals કે jewellery માં છે? Comment માં કહો, ફાયદો દેખાય છે કે નહિ? અને Surat માં જે business કરે છે, એને આ જરૂર મોકલો. This is Divy on Zero Noise. | Memory line as the final caption: **"દરવાજો ખુલ્યો, પણ quality + carbon નો હિસાબ"**. Name bar on the sign-off |
+| **0–4 s** HOOK | Europe માં India ના કપડાં પર 12% સુધી duty લાગતી, અને Bangladesh પર zero. હવે આ બદલાવાનું છે. | Two price tags slide in: **🇮🇳 Surat +12%** (coral) vs **🇧🇩 Bangladesh 0%** (green). Your face in a corner circle |
+| **4–8 s** NEWS | 16 December એ India અને Europe એ Free Trade deal sign કરી. 27 દેશો નું market. | EU map, 27 countries light up; "16 Dec 2026, SIGNED" stamp; `Source: PIB / EU` |
+| **8–10 s** OPEN LOOP | પણ એક મોટો catch છે, એ અંતમાં. | On camera. Card: **"Catch? → અંતમાં"** |
+| **10–25 s** TOY MODEL | માની લો Surat નો ₹1,000 નો shirt. Europe ના border પર 12% duty, એટલે ₹1,120. Bangladesh નો એ જ shirt ₹1,000 માં. Buyer order કોને આપશે? Deal પછી બંને ₹1,000. હવે લડાઈ price ની નહીં, quality ની. | Two shirts on a scale: ₹1,000 → border gate "+12%" → ₹1,120 vs ₹1,000. The buyer icon picks Bangladesh. Then the India tag drops to ₹1,000 and the scale balances: **"હવે: QUALITY"** |
+| **25–38 s** GUJARAT NUMBERS | Gujarat માટે આ મોટું છે, કારણ કે India ના આશરે 25% exports એકલું Gujarat કરે છે. Textiles, chemicals, jewellery જેવા 33 billion dollar ના exports પર 4 થી 26% duty હતી, deal લાગુ થતાં જ zero. | India outline, Gujarat filled: **"≈25% of exports"**. Icons on Gujarat: Surat (textiles, jewellery), Bharuch–Dahej (chemicals). Counter **$33B: 4–26% → 0%** |
+| **38–47 s** INDIA'S SIDE | બદલામાં India, Europe ની cars, wine અને machinery પર duty ઘટાડશે. પણ dairy ને બહાર રાખ્યું છે, એટલે આપણા પશુપાલકો safe. | Two-way arrows: EU → India (car, wine glass, gear). A "PROTECTED" shield over a milk can: **Dairy, cereals ❌** |
+| **47–62 s** THE CATCH | હવે catch. એક, deal હજી લાગુ નથી, 2027 માં આશા છે. બે, Europe નો carbon tax, CBAM, steel પર ચાલુ જ રહેશે. એટલે steel exporters એ carbon નો હિસાબ આપવો જ પડશે. | Timeline: **Jan 2026 concluded → 16 Dec signed → 2027? in force**. Then a factory chimney with a CO₂ meter: **"CBAM: still applies"** |
+| **62–80 s** TAKEAWAY + CTA | એક line માં: દરવાજો ખુલ્યો છે, પણ quality અને carbon નો હિસાબ આપવો પડશે. તમારો business કયા sector માં છે? Comment માં કહો. અને Surat ના business વાળા friend ને આ મોકલો. This is Divy on Zero Noise. | Memory line as the final caption: **"દરવાજો ખુલ્યો, પણ quality + carbon નો હિસાબ"**. Name bar on the sign-off |
 
 **Delivery notes:**
 - Say the hook straight to camera with energy, without pausing before "હવે આ બદલાવાનું છે".
 - In the toy model, pause a beat after "order કોને આપશે?"
-- Target about 2.3 words a second. If it runs over 95 s, cut the "INDIA'S SIDE" block to "dairy ને બહાર રાખ્યું છે".
+- Target about 2.3 words a second. With natural pauses it lands at about 85 s.
 
 **Instagram caption:**
 ```
-Europe માં Surat નું કાપડ 12% મોંઘું, Bangladesh નું 0%. હવે? 🤔
+Europe માં India ના કપડાં પર 12% સુધી duty, Bangladesh પર 0%. હવે? 🤔
 
 India–EU Free Trade Agreement (signed 16 Dec 2026):
 ✅ $33B ના exports પર 4–26% duty → 0 (textiles, chemicals, plastics, gems-jewellery…)
@@ -101,7 +101,7 @@ Sources: PIB (27 Jan 2026), DGFT export data FY26
 | $33B exports, 4–26% duty → 0 at entry into force | "more than INR 2.87 Lakh Crore (USD 33 billion)… import duty between 4% to 26%… zero duty from entry into force" | [PIB PRID 2219146](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219146) | ✅ primary |
 | Sectors in that $33B | textiles, apparel, marine, leather, footwear, chemicals, plastics/rubber, sports goods, toys, gems & jewellery | PIB PRID 2219146 | ✅ primary |
 | 99.5% of export value; 70.4% lines / 90.7% exports immediate | as stated | PIB PRID 2219146 | ✅ primary |
-| EU textile/garment duty up to 12% | "EU tariffs of up to 12% on textiles and garments will be reduced to zero" | [IANS via DeshGujarat](https://deshgujarat.com/2026/01/27/from-textiles-to-pharma-india-eu-fta-to-boost-gujarats-industrial-and-export-growth), [IANS](https://ianslive.in/south-gujarat-export-sectors-to-gain-from-indiaeu-free-trade-agreement--20260206165611) | ✅ (EU's standard apparel duty is 12%; fabrics are lower, hence "12% સુધી") |
+| EU textile/garment duty up to 12% | "EU tariffs of up to 12% on textiles and garments will be reduced to zero" | [IANS via DeshGujarat](https://deshgujarat.com/2026/01/27/from-textiles-to-pharma-india-eu-fta-to-boost-gujarats-industrial-and-export-growth), [IANS](https://ianslive.in/south-gujarat-export-sectors-to-gain-from-indiaeu-free-trade-agreement--20260206165611) | ✅ The script says garments ("કપડાં", shirt) and "12% સુધી": 12% is the EU's standard duty on clothing, while fabrics pay less |
 | Bangladesh already zero duty in EU | EU "Everything But Arms" scheme for least-developed countries | EU trade policy (EBA) | ✅ general knowledge; on screen say "EBA scheme" |
 | Gujarat ≈25% of India's merchandise exports | FY26: $110.6B of $441.8B | [IANS](https://ianslive.in/gujarat-contributes-110-billion-as-india-records-highest-ever-exports-of-863-billion-in-fy26--20260728183123), [Daily Pioneer](https://dailypioneer.com/news/gujarat-retains-top-exporter-status-in-india-despite-global-headwinds) (DGFT data) | ✅ say "આશરે 25%" |
 | India cuts duty on EU cars (quota), wine, machinery | "quota based auto liberalisation package… higher price bands" | PIB PRID 2219065; wine figures from news | ✅ don't state exact car/wine % in the reel |
