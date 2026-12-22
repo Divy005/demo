@@ -20,7 +20,7 @@ Then: **apply it to your ધંધો** (the test), followed by the line to reme
 
 ---
 
-## A. YOUTUBE LONG-FORM, full voice-over (≈8–9 min)
+## A. YOUTUBE LONG-FORM, full voice-over (≈6–7 min with pauses and visuals)
 
 **Title:** `Buffett બીજાના પૈસા થી અમીર બન્યા! | Float શું છે અને તમારા ધંધામાં ક્યાં છે?`
 **Thumbnail:** Buffett silhouette + **"બીજાના પૈસા"** + a green chip `$176B`.
@@ -156,7 +156,7 @@ Buffett નો નિયમ હતો: ભાવ ખોટનો હોય, ત�
 
 ---
 
-## B. REEL CUT (≈80 s): same single question
+## B. REEL CUT (≈70 s): same single question
 
 **Cover:** `Bank તમને loan + ઉપરથી વ્યાજ આપે?`
 
