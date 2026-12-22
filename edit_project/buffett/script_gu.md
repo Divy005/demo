@@ -1,4 +1,4 @@
-# Zero Noise: Buffett's "One Puff" (cigar butt) model, script v4, 22 Dec 2026
+# Zero Noise: Buffett's "One Puff" (cigar butt) model, script v4.1, 22 Dec 2026 (numbers checked against the original partnership letters)
 
 > **One question, answered in depth:** *How did Buffett find a company worth more than its share price, and why did he later give the method up?*
 >
@@ -13,7 +13,7 @@
 **Pillar:** Wealth (case study). Buffett died on 1 Dec 2026, so interest in his legacy is at a peak.
 **On screen, the whole video:** `Educational only, not investment advice`.
 **Visual style:** STYLE_GUIDE (cream paper, grotesk numbers, mono source lines). Colours: green = assets, coral = liabilities/risk, blue = market price.
-**Length:** about 1,500 words of voice-over, roughly 11 minutes.
+**Length:** about 1,630 words of voice-over, roughly 12 minutes.
 
 ---
 
@@ -88,9 +88,11 @@ Buffett આને **"cigar butt"** investing કહેતા. રસ્તા �
 
 ### 3. Dempster Mill 1961: the scrap-dealer maths (3:40–6:00)
 **VO:**
-હવે Buffett નો સૌથી સરસ "ભંગાર હિસાબ" જોઈએ. Nebraska માં એક company હતી, **Dempster Mill**. એ ખેડૂતો માટે windmill અને પાણીના pump બનાવતી. ધંધો ધીમો, management નબળું, અને share કોઈ ખરીદતું નહોતું.
+હવે Buffett નો સૌથી સરસ "ભંગાર હિસાબ" જોઈએ. Nebraska માં એક company હતી, **Dempster Mill**. એ ખેડૂતો માટે windmill અને પાણીના pump બનાવતી. વર્ષે 9 million dollar નું વેચાણ, પણ નફો લગભગ zero. ધંધો ધીમો, management નબળું.
 
-Buffett ની partnership એ વર્ષો સુધી shares ભેગા કર્યા, અને **1961 માં company નો control** લઈ લીધો. પછી partners ને લખેલા letter માં Buffett એ એક table બનાવ્યું, જેમાં company ની દરેક વસ્તુની **બે કિંમત** હતી: એક, ચોપડામાં લખેલી કિંમત. બીજી, **"જો આજે ઉતાવળમાં વેચવું પડે તો કેટલા મળે?"**
+Buffett એ પહેલો share આશરે 5 વર્ષ પહેલા ખરીદ્યો, કેટલાક તો 16 dollar જેટલા સસ્તામાં. પછી ધીમે ધીમે વધાર્યા, અને **August 1961 માં company નો control** લીધો. સરેરાશ કિંમત પડી **આશરે 28 dollar.**
+
+હવે મજાની વાત. ચોપડા પ્રમાણે company ની book value હતી share દીઠ **75 dollar**. એટલે Buffett 28 માં 75 ની વસ્તુ લેતા હતા? Buffett એ કહ્યું, "ના, ચોપડા ના આંકડા પર ભરોસો ન કરો." અને partners ને લખેલા letter માં એક table બનાવ્યું, જેમાં દરેક વસ્તુની **બે કિંમત** હતી: એક, ચોપડામાં લખેલી કિંમત. બીજી, **"જો આજે ઉતાવળમાં વેચવું પડે તો કેટલા મળે?"**
 
 લાઇન બાય લાઇન જોઈએ:
 - **Cash:** 1 લાખ 66 હજાર dollar. Cash તો cash છે, એટલે **100%** ગણ્યું.
@@ -98,17 +100,15 @@ Buffett ની partnership એ વર્ષો સુધી shares ભેગા 
 - **Godown નો માલ:** 42 લાખ dollar. જૂના windmill ના parts ઉતાવળમાં કોણ પૂરી કિંમતે લે? એટલે ફક્ત **60%** ગણ્યા. આશરે 25 લાખ.
 - **Advance ભરેલા ખર્ચ:** 82 હજાર. ફક્ત **25%**.
 
-એટલે ચોપડામાં જે current assets **54.9 લાખ dollar** હતા, Buffett ના ભંગાર હિસાબમાં ફક્ત **35.9 લાખ** ગણાયા.
+એટલે ચોપડામાં જે current assets **54.9 લાખ dollar** હતા, Buffett ના હિસાબમાં ફક્ત **35.9 લાખ** ગણાયા.
 
-પછી factory અને machines: ચોપડામાં 13.8 લાખ, પણ ભંગાર ભાવે ફક્ત **8 લાખ**. એમાં થોડું life insurance નું cash value ઉમેરો, તો કુલ assets **આશરે 44.4 લાખ dollar**.
+પછી factory અને machines: ચોપડામાં 13.8 લાખ, પણ **હરાજી ના ભાવે** ફક્ત **8 લાખ**. Life insurance નું થોડું cash value ઉમેરો, તો કુલ assets **આશરે 44.4 લાખ dollar**. ચોપડામાં એ જ assets 69 લાખ ના હતા.
 
-હવે બધું દેવું બાદ કરો, આશરે 23.2 લાખ. બચ્યા **આશરે 21.2 લાખ dollar**. Share દીઠ **35.25 dollar**.
+હવે બધું દેવું બાદ કરો: **23.2 લાખ dollar**. બચ્યા **21.2 લાખ dollar**. 60,146 shares થી ભાગો, તો share દીઠ **35.25 dollar**.
 
-અને Buffett ના shares ની સરેરાશ કિંમત? **આશરે 28 dollar.**
+આનો અર્થ સમજો? ચોપડો કહેતો હતો 75. Buffett એ દરેક વસ્તુ પર જાણીજોઈને સૌથી ખરાબ ભાવ ધાર્યો, અને આંકડો આવ્યો 35. છતાં એ 35 પણ Buffett ની 28 ની કિંમત કરતા વધારે હતો. **એટલે ખરાબ માં ખરાબ હિસાબે પણ નફો.**
 
-આનો અર્થ સમજો? Buffett એ દરેક વસ્તુ પર જાણીજોઈને સૌથી ખરાબ ભાવ ધાર્યો. માલ 40% સસ્તો, ઉઘરાણી 15% ડૂબે, machines અડધા ભાવે. આટલા ખરાબ હિસાબે પણ company ની કિંમત 35.25 હતી, અને Buffett એ 28 ચૂકવ્યા હતા. **એટલે સલામતી ની ગાદી પર ગાદી.**
-
-**Screen:** the actual Dempster table animates in, one row at a time, three columns **Book | % | Buffett value**:
+**Screen:** the actual Dempster table from the letter animates in, one row at a time, three columns **Book | % | Buffett value**:
 
 | Item | Book | % | Buffett value |
 |---|---|---|---|
@@ -117,49 +117,64 @@ Buffett ની partnership એ વર્ષો સુધી shares ભેગા 
 | Inventory (માલ) | $4,203K | 60% | $2,522K |
 | Prepaid | $82K | 25% | $21K |
 | **Current assets** | **$5,491K** | | **$3,593K** |
-| Life insurance cash value | | | $45K |
-| Plant & machines | $1,383K | scrap | $800K |
-| **Total** | | | **≈$4,438K** |
-| − All liabilities | | | ≈ −$2,318K |
-| **Net value** | | | **≈$2,120K = $35.25/share** |
+| Life insurance cash value | $45K | 100% | $45K |
+| Plant & machines | $1,383K | auction | $800K |
+| **Total assets** | **$6,919K** | | **$4,438K** |
+| − All liabilities | | | −$2,318K |
+| **Net value** | (book $4,601K = $75/share) | | **$2,120K ÷ 60,146 = $35.25/share** |
 
-- Then a bar: **Value $35.25** (green) vs **Avg cost $28** (blue), with a bracket **"≈20% ઓછું, તે પણ ખરાબ હિસાબે"**.
+- Then three bars: **Book $75** (grey, crossed out) | **Buffett value $35.25** (green) | **Avg cost $28** (blue).
 - Gujarati godown illustration: old parts tagged "60%".
-- Mono line: `Source: Buffett Partnership letter, Jan 1963`.
+- Mono line: `Source: Buffett Partnership letter, 18 Jan 1963`.
 
 ### 4. But the puff doesn't come by itself (6:00–7:00)
 **VO:**
-હવે અહીં એ વાત આવે છે જે ઘણા લોકો ચૂકી જાય છે. ખાલી સસ્તો share ખરીદવાથી નફો નથી થતો. જો management માલ પડ્યો રહેવા દે, નવો ખર્ચ કરે, અને ખોટ ખાય, તો એ 35 dollar ની કિંમત દર વર્ષે ઓગળતી જાય.
+હવે અહીં એ વાત આવે છે જે ઘણા લોકો ચૂકી જાય છે. ખાલી સસ્તો share ખરીદવાથી નફો નથી થતો. જો management માલ પડ્યો રહેવા દે, અને ખોટ ખાય, તો એ 35 dollar દર વર્ષે ઓગળતા જાય.
 
-એટલે Buffett એ control લીધો, અને **Harry Bottle** નામના એક manager ને લાવ્યા. Bottle એ ઢગલાબંધ માલ વેચીને cash કર્યો, બિનજરૂરી branches બંધ કરી, અને ખર્ચ કાપ્યો. જે value ચોપડામાં ફસાયેલી હતી, એ **cash** માં બદલાઈ. અને 1963 માં Buffett એ Dempster નો ધંધો વેચીને નફો ઘરે લીધો.
+Buffett એ જૂના management સાથે 6 મહિના પ્રયાસ કર્યો. કંઈ ના થયું. પછી **April 1962** માં એમણે **Harry Bottle** નામના manager ને મળીને deal આપી: "ટાર્ગેટ પૂરા કરો, તો તમને ઇનામ." એક અઠવાડિયામાં Harry president ની ખુરશી પર હતા.
 
-એટલે યાદ રાખો: cigar butt માં કશ **જાતે ખેંચવો પડે.** Value ને બહાર લાવવા માટે કોઈ "trigger" જોઈએ: control, liquidation, અથવા company નું વેચાણ.
+અને એક વર્ષમાં Harry એ શું કર્યું? Godown નો માલ **42 લાખ dollar થી ઘટાડીને 16 લાખ** કર્યો, જૂનો માલ વેચી નાખ્યો. ખોટ વાળી જગ્યાઓ વેચી. ધંધો break-even થવા માટે જેટલું વેચાણ જોઈએ, એ **લગભગ અડધું** કર્યું. 1961 માં company પાસે cash ફક્ત 1.66 લાખ dollar અને દેવું 23 લાખ હતું. એક વર્ષ પછી cash અને investments **આશરે 9 લાખ**, અને દેવું ફક્ત **3.5 લાખ**.
+
+એ જ discount વાળા હિસાબે, share ની કિંમત **35 થી 51 dollar** થઈ ગઈ, એક જ વર્ષમાં. અને Buffett એ ખરીદ્યા હતા 28 માં.
+
+એટલે યાદ રાખો: cigar butt માં કશ **જાતે ખેંચવો પડે.** Value બહાર લાવવા કોઈ "trigger" જોઈએ: control, સારો manager, liquidation, અથવા company નું વેચાણ.
 
 **Screen:**
 - An ice block labelled **"$35.25 value"** melting under a sun labelled "ખોટ + ખર્ચ".
-- Then a hand (control) turns a valve: **માલ → cash**, **branches ✂️**, **ખર્ચ ✂️**.
-- Chip: **"1963: ધંધો વેચ્યો"**.
+- Calendar: **Apr 17, 1962 meet → Apr 23 president**.
+- Before/after board:
+
+| | Nov 1961 | Dec 1962 |
+|---|---|---|
+| Inventory | $4.2M | $1.6M |
+| Cash + investments | $0.17M | ≈$0.9M |
+| Liabilities | $2.3M | $0.35M |
+| Value/share | $35 | **$51.26** |
+
 - Rule card: **"કશ જાતે ખેંચવો પડે: Trigger જોઈએ"**.
+- Mono line: `Source: BPL letter, 18 Jan 1963`.
 
-### 5. Sanborn Map 1958: the treasure inside (7:00–8:15)
+### 5. Sanborn Map 1958: the treasure inside (7:00–8:30)
 **VO:**
-ત્રીજું ઉદાહરણ સૌથી રસપ્રદ છે. **Sanborn Map**, એક company જે insurance companies માટે શહેરોના નકશા બનાવતી. એનો map નો ધંધો મરી રહ્યો હતો. 1930 ના દાયકામાં વર્ષે 5 લાખ dollar થી વધુ નફો, અને 1958–59 સુધીમાં 1 લાખ થી પણ ઓછો.
+ત્રીજું ઉદાહરણ સૌથી રસપ્રદ છે. **Sanborn Map**, એક company જે insurance companies માટે શહેરોના બહુ વિગતવાર નકશા બનાવતી. પણ insurance વાળાઓએ નકશા વગર કામ કરવાની નવી રીત શોધી, અને Sanborn નો નફો ઘટવા લાગ્યો.
 
-એટલે બજારમાં share મળતો હતો **આશરે 45 dollar** માં.
+પણ Sanborn એ 1930 ના દાયકાથી પોતાના નફામાંથી bonds અને shares નું portfolio બનાવવાનું શરૂ કર્યું હતું.
 
-પણ Buffett એ ચોપડામાં એક છુપાયેલો ખજાનો જોયો. વર્ષો પહેલા, સારા દિવસોમાં, company એ પોતાના નફામાંથી બીજી companies ના shares અને bonds ખરીદી રાખ્યા હતા. અને એ portfolio ની કિંમત હતી share દીઠ **આશરે 65 dollar**.
+હવે આ બે આંકડા જુઓ. **1938** માં Sanborn નો share **110 dollar** નો હતો, અને portfolio ની કિંમત share દીઠ **20 dollar**. એટલે બજાર નકશા ના ધંધા ને **90 dollar** આપતું હતું. **1958** માં share **45 dollar** નો, અને portfolio ની કિંમત **65 dollar**.
 
-આનો અર્થ સમજો? 45 dollar માં તમને 65 dollar ના shares મળતા હતા, અને નકશા નો આખો ધંધો **મફતમાં**.
+આનો અર્થ સમજો? 45 dollar માં તમને 65 dollar ના shares મળતા હતા, એટલે એક dollar ના 70 cent. અને નકશા નો આખો ધંધો **મફતમાં**. બજાર નકશા ના ધંધા ને **માઇનસ 20 dollar** આંકતું હતું.
 
-Buffett ની partnership એ પોતાના પૈસા નો **એક-તૃતીયાંશ ભાગ** આ એક company માં નાખ્યો. પછી board સાથે લડાઈ કરી, અને અંતે company એ પોતાનું portfolio shareholders ને એમના shares ના બદલામાં વહેંચ્યું. છુપાયેલી value બહાર આવી.
+આવું કેમ થયું? Buffett એ એક ચોંકાવનારી વાત શોધી. Company ના 14 directors માંથી 9 મોટા insurance અધિકારીઓ હતા, અને એ 9 પાસે મળીને 1 લાખ 5 હજાર shares માંથી ફક્ત **46 shares** હતા. જેમનો પોતાનો પૈસો દાવ પર નથી, એ shareholder ની ચિંતા કેમ કરે?
+
+Buffett એ પોતાની partnership ના પૈસા નો **આશરે 35%** આ એક company માં નાખ્યો, એક મૃત president ના પત્ની પાસેથી 15,000 shares નો block ખરીદ્યો, અને board પર બેઠા. Board એ વિરોધ કર્યો. અંતે એક plan બન્યો: જે shareholders નીકળવા માંગતા હોય, એમને portfolio ના securities સાચી કિંમતે આપો. આશરે **72% shares** આ રીતે exchange થયા, અને company ના 1 million dollar થી વધુ ના capital gains tax પણ બચ્યા. છુપાયેલી value બહાર આવી.
 
 **Screen:**
-- A rolled map (our own illustration); profit bars shrinking: **1930s >$500K → 1958–59 <$100K** (coral).
-- Price tag **$45** (blue).
-- The map unrolls to reveal a hidden safe: **Portfolio $65/share** (green).
-- Equation: **$45 → $65 portfolio + map business FREE**.
-- Chip: **"Partnership assets: ~35% in Sanborn"**.
-- Final: a door opens, labelled "Portfolio ↔ Shares exchange".
+- Two years side by side.
+  - **1938:** share $110 = portfolio $20 + map **$90**.
+  - **1958:** share $45 = portfolio $65 + map **−$20** (coral).
+- Caption: **"$1 ના 70 cent"**.
+- A board table with 14 chairs; 9 glow, labelled **"9 directors = 46 shares (of 105,000)"**.
+- A 15,000-share block moves to Buffett. A door opens: **"72% shares ↔ portfolio securities"**.
 - Mono line: `Source: Buffett Partnership letter, 1960`.
 
 ### 6. Why Buffett gave it up (8:15–9:30)
@@ -195,14 +210,17 @@ Buffett ની partnership એ પોતાના પૈસા નો **એક-�
 
 ### 8. Close (10:45–11:20)
 **VO:**
-એક line માં: **One puff model માં નફો સસ્તામાં ખરીદવાથી નહીં, value ને બહાર કાઢવાથી થાય છે.** અને એ કશ ફક્ત એક જ વાર મળે.
+Buffett એ 1963 ના letter માં આ model નો સાર એક line માં લખ્યો: **"ક્યારેય સારા વેચાણ ની આશા પર ખરીદો નહીં. ખરીદ કિંમત એટલી સસ્તી રાખો કે સામાન્ય વેચાણ પણ સારું પરિણામ આપે."**
+
+એટલે: One puff model માં નફો સસ્તામાં ખરીદવાથી શરૂ થાય, પણ value બહાર કાઢવાથી પૂરો થાય. અને એ કશ ફક્ત એક જ વાર મળે.
 
 1 December 2026 એ 96 વર્ષે Buffett નું અવસાન થયું. પણ એમનો આ ભંગાર હિસાબ આજે પણ દરેક investor ની પહેલી lesson છે.
 
 તમને શું લાગે છે, આજે ભારતના share market માં આવી cigar butt companies મળે? અને મળે, તો એ ખરીદવી જોઈએ? હા કે ના, comment માં કારણ સાથે લખો. અને investment માં રસ ધરાવતા friend ને આ video મોકલો. This is Divy on Zero Noise.
 
 **Screen:**
-- The line to remember, as the final caption: **"સસ્તું ખરીદવું સહેલું, value કાઢવી અઘરી"**.
+- Quote card: *"Never count on making a good sale. Have the purchase price be so attractive that even a mediocre sale gives good results."*, `BPL letter, 1963`.
+- The line to remember, as the final caption: **"સસ્તું ખરીદો, value જાતે કાઢો"**.
 - Quiet card: "Warren Buffett, 1930–2026".
 - Chips: **હા / ના**. Name bar.
 
@@ -248,10 +266,14 @@ Educational only, not investment advice.
 | Market cap ≈ $11.9M; working capital ≈ $16.2M; book ≈ $32M | 1.58M × 7.50 / 10.25 / 20.20 | maths | ✅ |
 | Graham ⅔ net-net rule; ⅔ × 10.25 = 6.83 | | Graham (*Security Analysis* / *The Intelligent Investor*); maths | ✅ |
 | Buffett aged 32 in 1962 | born 30 Aug 1930 | | ✅ |
-| Dempster table: 100% / 85% / 60% / 25%; current assets $5,491K → $3,593K; total ≈ $4,438K; ≈ $35.25/share; avg cost ≈ $28 | | BPL letter Jan 1963 via [GuruFocus](https://www.gurufocus.com/news/8710/), [Becoming Berkshire](https://becomingberkshire.substack.com/p/becoming-berkshire-cigar-butt), [HubPages analysis](https://discover.hubpages.com/money/warren-buffetts-investment-wisdom-an-analysis-of-his-1962-bpl-partnership-letter) | ✅ secondary; line items recomputed (166 + 884 + 2,522 + 21 = 3,593 ✓) |
-| Dempster cash $166K, receivables $1,040K, inventory $4,203K, prepaid $82K, plant $1,383K → $800K, life insurance $45K, liabilities ≈ $2,318K | sum checks: book 5,491 ✓; total 4,438 ✓; 4,438 − 2,120 = 2,318 | same | ✅ derived to match the totals; **check the original letter PDF if you can open it** (the sites were blocked from this session) |
-| Dempster: control 1961, Harry Bottle hired 1962, inventory turned into cash, business sold 1963 | | BPL letters 1962–63 (secondary) | ✅ no gain $ figure stated on purpose (sources vary) |
-| Sanborn: ~$45 share vs ~$65/share portfolio; map profit > $500K (late 1930s) → < $100K (1958–59); partnership ~25% (1958) → ~35% (1960) of assets; portfolio exchanged for shares | | BPL letter 1960 via [GuruFocus](https://www.gurufocus.com/news/7227/warren-buffett-partnership-letter-of-1960), [ValueWalk](https://www.valuewalk.com/warren-buffett-case-study-sanborn-map/) | ✅ the script says "એક-તૃતીયાંશ" ≈ 35% |
+| Dempster: full table (cash $166K at 100%; receivables $1,040K at 85%; inventory $4,203K at 60%; prepaid $82K at 25%; life ins. $45K; plant $1,383K → $800K; total $6,919K → $4,438K; liabilities $2,318K; net $2,120K; 60,146 shares; $35.25) | verbatim | [BPL letter 18 Jan 1963, in the Ivey PDF compilation](https://www.ivey.uwo.ca/media/2975913/buffett-partnership-letters.pdf) | ✅ **primary** |
+| Dempster: book value ≈ $75/share; 1961 sales ≈ $9M; control Aug 1961; avg cost ≈ $28; some bought as low as $16; most at $30.25 offer | | BPL letters 1961 and Jan 1963 (same PDF) | ✅ primary |
+| Old management tried for ~6 months; Harry Bottle met 17 Apr 1962, president by 23 Apr | | BPL Jan 1963 | ✅ primary |
+| Inventory $4.2M → $1.6M; breakeven cut "virtually in half"; cash $166K & liabilities $2,315K (Nov 1961) → ≈$0.9M cash + securities ($60K + $834K) vs $346K liabilities (end 1962); adjusted value $51.26/share | | BPL Jan 1963 table + Nov 1962 letter | ✅ primary |
+| "Never count on making a good sale. Have the purchase price be so attractive that even a mediocre sale gives good results." | | BPL Jan 1963 | ✅ primary (Gujarati translation in the VO) |
+| Sanborn: 1938 share $110, portfolio $20/share; 1958 share $45, portfolio $65/share; "70 cents on the dollar… map business thrown in for nothing" (map at −$20) | | [BPL letter 1960](https://www.ivey.uwo.ca/media/2975913/buffett-partnership-letters.pdf) | ✅ primary |
+| Sanborn: 9 of 14 directors from insurance held 46 of 105,000 shares; widow's ~15,000 block bought; ~72% of stock exchanged for portfolio securities; > $1M capital gains tax avoided | | BPL letter 1960 | ✅ primary |
+| Sanborn ≈ 35% of partnership assets (Feb 1960) | | BPL letter 1960 via [GuruFocus](https://www.gurufocus.com/news/7227/warren-buffett-partnership-letter-of-1960) | ✅ |
 | "Time is the friend of the wonderful business, the enemy of the mediocre" | | Berkshire 1989 letter | ✅ |
 | Munger: wonderful company at a fair price | | 1989 letter | ✅ |
 | Buffett died 1 Dec 2026, aged 96 | | [Berkshire release](https://www.berkshirehathaway.com/dec0126.pdf) | ✅ |
