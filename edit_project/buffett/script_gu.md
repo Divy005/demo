@@ -208,7 +208,7 @@ Buffett ની partnership એ પોતાના પૈસા નો **એક-�
 
 ---
 
-## B. REEL CUT (≈85 s): the Dempster scrap maths
+## B. REEL CUT (≈65 s): the Dempster scrap maths
 
 **Cover:** `Buffett નો ભંગાર હિસાબ`
 
